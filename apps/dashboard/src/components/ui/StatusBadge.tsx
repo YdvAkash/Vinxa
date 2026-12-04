@@ -11,15 +11,16 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status }) => {
     switch (status) {
       case 'RECORDING':
         return {
-          bg: 'bg-red-50 text-red-600 border-red-200',
-          dot: 'bg-red-500 animate-pulse',
-          label: 'Live Recording',
+          bg: 'bg-[#E2725B] text-[#FAF7F2] border-[#232220]',
+          dot: 'bg-[#FAF7F2] animate-pulse',
+          label: 'RECORDING',
           showCheck: false
         };
       case 'ANALYSIS_COMPLETED':
+      case 'COMPLETED':
         return {
-          bg: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
-          dot: 'bg-emerald-500',
+          bg: 'bg-[#88C9B9] text-[#232220] border-[#232220]',
+          dot: 'bg-[#232220]',
           label: 'Analyzed',
           showCheck: true
         };
@@ -27,29 +28,22 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status }) => {
       case 'FINALIZING':
       case 'STOPPING':
         return {
-          bg: 'bg-amber-50 text-amber-700 border-amber-200',
-          dot: 'bg-amber-500 animate-spin',
+          bg: 'bg-[#E5DEC9] text-[#232220] border-[#232220]',
+          dot: 'bg-[#3B7A9E] animate-spin',
           label: 'Processing',
           showCheck: false
         };
-      case 'COMPLETED':
-        return {
-          bg: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
-          dot: 'bg-emerald-500',
-          label: 'Analyzed',
-          showCheck: true
-        };
       case 'CONSENT_REQUIRED':
         return {
-          bg: 'bg-violet-50 text-violet-700 border-violet-200',
-          dot: 'bg-violet-500',
+          bg: 'bg-[#7C93A6] text-[#FAF7F2] border-[#232220]',
+          dot: 'bg-[#FAF7F2]',
           label: 'Consent Needed',
           showCheck: false
         };
       default:
         return {
-          bg: 'bg-slate-100 text-slate-600 border-slate-200',
-          dot: 'bg-slate-400',
+          bg: 'bg-[#E5DEC9] text-[#57534E] border-[#232220]',
+          dot: 'bg-[#57534E]',
           label: status,
           showCheck: false
         };
@@ -60,12 +54,12 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status }) => {
 
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${config.bg}`}
+      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${config.bg}`}
     >
       {config.showCheck ? (
-        <Check className="w-3 h-3 mr-1 text-emerald-600 stroke-[2.5]" />
+        <Check className="w-3 h-3 mr-1 text-[#232220] stroke-[2.6]" />
       ) : (
-        <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${config.dot}`} />
+        <span className={`w-2 h-2 rounded-full mr-1.5 ${config.dot}`} />
       )}
       {config.label}
     </span>

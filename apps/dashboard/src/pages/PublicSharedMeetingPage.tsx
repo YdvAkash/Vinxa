@@ -16,6 +16,7 @@ import {
   AlertCircle,
   ArrowUpRight
 } from 'lucide-react';
+import { VinxaCoastalEmblem, PalmCornerShadows } from '../components/ui/CoastalArtwork';
 
 interface PublicSharedMeetingPageProps {
   shareToken: string;
@@ -63,139 +64,124 @@ export const PublicSharedMeetingPage: React.FC<PublicSharedMeetingPageProps> = (
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f6fc] text-slate-900 flex flex-col">
+    <div className="min-h-screen text-[#232220] flex flex-col relative">
+      <PalmCornerShadows />
+
       {/* Public Top Navigation Bar */}
-      <header className="min-h-16 py-2.5 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3.5 sm:px-8 flex flex-wrap items-center justify-between gap-2.5 sticky top-0 z-30">
+      <header className="min-h-16 py-2.5 bg-[#FAF7F2]/95 border-b-[1.5px] border-[#232220] px-3.5 sm:px-8 flex flex-wrap items-center justify-between gap-2.5 sticky top-0 z-30">
         <div className="flex items-center space-x-2.5 min-w-0">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-violet-600 to-purple-600 text-white font-extrabold text-sm sm:text-base flex items-center justify-center shadow-sm shadow-violet-500/20 shrink-0">
-            V
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center space-x-2">
-              <span className="font-extrabold text-base text-slate-900 tracking-tight">Vinxa</span>
-              <span className="hidden xs:inline-block px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 text-[10px] font-bold truncate">
-                Shared Meeting Report
-              </span>
-            </div>
+          <VinxaCoastalEmblem size={36} />
+          <div className="min-w-0 flex items-center space-x-2">
+            <span className="font-display font-black text-lg text-[#232220] tracking-tight">
+              Vinxa
+            </span>
+            <span className="hidden xs:inline-block vx-tape-tag">Shared Field Journal</span>
           </div>
         </div>
 
-        <div className="flex items-center space-x-2 shrink-0">
+        <div className="flex items-center space-x-2.5 shrink-0">
           <button
             type="button"
             onClick={handleCopyShareUrl}
-            className="px-3 py-2 rounded-xl bg-[#f4f3f9] hover:bg-violet-100 text-slate-700 hover:text-violet-800 border border-slate-200 text-xs font-bold flex items-center space-x-1.5 transition cursor-pointer"
+            className="vx-ink-btn text-sm py-1.5 px-3"
           >
             {copiedLink ? (
               <>
-                <Check className="w-3.5 h-3.5 text-emerald-600" />
-                <span className="text-emerald-700">Copied!</span>
+                <Check className="w-3.5 h-3.5 text-[#3B7A9E]" />
+                <span>Copied!</span>
               </>
             ) : (
               <>
-                <Copy className="w-3.5 h-3.5 text-violet-600" />
+                <Copy className="w-3.5 h-3.5" />
                 <span>Copy Link</span>
               </>
             )}
           </button>
 
-          <a
-            href="/"
-            className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white text-xs font-bold flex items-center space-x-1.5 shadow-sm shadow-violet-500/20 transition"
-          >
+          <a href="/" className="vx-torn-btn vx-torn-coral text-sm py-1.5 px-4">
             <span>Open Workspace</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
       </header>
 
-      <main className="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+      <main className="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6 relative z-10">
         {loading ? (
-          <div className="py-24 text-center text-slate-500 text-sm font-semibold animate-pulse">
-            Loading shared meeting analysis...
+          <div className="py-24 text-center text-[#57534E] text-base font-hand animate-pulse">
+            Opening shared meeting journal...
           </div>
         ) : error || !data ? (
-          <div className="p-12 rounded-3xl bg-white border border-red-200 text-center space-y-3 max-w-lg mx-auto my-12 shadow-2xs">
-            <AlertCircle className="w-10 h-10 text-red-500 mx-auto" />
-            <h2 className="text-base font-extrabold text-slate-900">
+          <div className="p-12 vx-sketch-card text-center space-y-3 max-w-lg mx-auto my-12">
+            <AlertCircle className="w-10 h-10 text-[#E2725B] mx-auto" />
+            <h2 className="text-lg font-display font-black text-[#232220]">
               Shared Link Unavailable
             </h2>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-xs text-[#57534E] leading-relaxed">
               {error || 'This shared meeting link is invalid or has been revoked by the owner.'}
             </p>
             <div className="pt-2">
-              <a
-                href="/"
-                className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-violet-600 text-white text-xs font-bold"
-              >
-                <span>Go to Vinxa Dashboard</span>
+              <a href="/" className="vx-torn-btn vx-torn-sea">
+                Go to Vinxa Dashboard
               </a>
             </div>
           </div>
         ) : (
           <>
             {/* Meeting Header Card */}
-            <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-2xs space-y-3">
+            <div className="p-6 vx-sketch-card space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <PlatformIcon platform={data.meeting.platform} className="w-7 h-7" />
                   <PlatformBadge platform={data.meeting.platform} />
                   <StatusBadge status={data.meeting.status} />
-                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
+                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-[#88C9B9] text-[#232220] border border-[#232220] text-[11px] font-extrabold">
                     <Globe className="w-3 h-3" />
                     <span>Public Read-Only Report</span>
                   </span>
                 </div>
-                <span className="text-xs text-slate-400 font-mono">
+                <span className="text-xs text-[#57534E] font-semibold">
                   Shared by {data.sharedBy} · {new Date(data.meeting.createdAt).toLocaleString()}
                 </span>
               </div>
 
-              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-display font-black text-[#232220] tracking-tight">
                 {data.meeting.title}
               </h1>
             </div>
 
             {/* Section Tabs */}
-            <div className="grid grid-cols-1 xs:grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
-              <button
-                type="button"
-                onClick={() => setActiveTab('summary')}
-                className={`flex items-center justify-center sm:justify-start space-x-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                  activeTab === 'summary'
-                    ? 'bg-violet-600 text-white shadow-sm shadow-violet-500/20'
-                    : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200/80'
-                }`}
-              >
-                <FileText className="w-4 h-4 shrink-0" />
-                <span className="truncate">Summary & Decisions</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setActiveTab('actionItems')}
-                className={`flex items-center justify-center sm:justify-start space-x-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                  activeTab === 'actionItems'
-                    ? 'bg-violet-600 text-white shadow-sm shadow-violet-500/20'
-                    : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200/80'
-                }`}
-              >
-                <CheckSquare className="w-4 h-4 shrink-0" />
-                <span className="truncate">Action Items ({data.actionItems.length})</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setActiveTab('transcript')}
-                className={`flex items-center justify-center sm:justify-start space-x-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                  activeTab === 'transcript'
-                    ? 'bg-violet-600 text-white shadow-sm shadow-violet-500/20'
-                    : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200/80'
-                }`}
-              >
-                <ListOrdered className="w-4 h-4 shrink-0" />
-                <span className="truncate">Full Transcript ({data.transcript.length})</span>
-              </button>
+            <div className="grid grid-cols-1 xs:grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 pb-2 border-b-[1.5px] border-[#232220]/25">
+              {[
+                { id: 'summary', label: 'Summary & Decisions', icon: FileText },
+                {
+                  id: 'actionItems',
+                  label: `Action Items (${data.actionItems.length})`,
+                  icon: CheckSquare
+                },
+                {
+                  id: 'transcript',
+                  label: `Full Transcript (${data.transcript.length})`,
+                  icon: ListOrdered
+                }
+              ].map((tab) => {
+                const Icon = tab.icon;
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id as any)}
+                    className={`flex items-center justify-center sm:justify-start space-x-2 px-4 py-2 rounded-xl text-sm font-hand border-[1.5px] transition cursor-pointer ${
+                      active
+                        ? 'bg-[#FAF7F2] text-[#232220] border-[#232220] font-bold shadow-[2px_2.5px_0px_rgba(35,34,32,0.18)]'
+                        : 'bg-[#E5DEC9]/75 text-[#57534E] border-transparent hover:text-[#232220]'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span className="truncate">{tab.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             {/* Tab Content */}
@@ -215,9 +201,9 @@ export const PublicSharedMeetingPage: React.FC<PublicSharedMeetingPageProps> = (
               )}
 
               {activeTab === 'transcript' && (
-                <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-2xs">
+                <div className="p-6 vx-sketch-card">
                   {data.transcript.length === 0 ? (
-                    <p className="text-center text-slate-400 text-xs py-8">
+                    <p className="text-center text-[#57534E] text-xs py-8">
                       No transcript segments recorded for this meeting.
                     </p>
                   ) : (

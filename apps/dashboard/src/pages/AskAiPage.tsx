@@ -4,14 +4,13 @@ import { api } from '../services/api';
 import {
   Sparkles,
   Send,
-  Bot,
   User,
   ArrowRight,
   RotateCcw,
   Filter,
-  ShieldCheck,
-  MessageSquare
+  ShieldCheck
 } from 'lucide-react';
+import { VinxaCoastalEmblem } from '../components/ui/CoastalArtwork';
 
 interface ChatMessage {
   id: string;
@@ -39,34 +38,38 @@ const STARTER_QUESTIONS = [
 function renderFormattedText(text: string) {
   const lines = text.split('\n');
   return (
-    <div className="space-y-1.5 text-sm leading-relaxed text-slate-700">
+    <div className="space-y-1.5 text-sm leading-relaxed text-[#232220]">
       {lines.map((line, idx) => {
         const trimmed = line.trim();
         if (!trimmed) return <div key={idx} className="h-1" />;
 
         if (trimmed.startsWith('### ')) {
           return (
-            <h4 key={idx} className="text-violet-700 font-bold text-sm pt-2 pb-0.5">
+            <h4 key={idx} className="text-[#3B7A9E] font-extrabold text-sm pt-2 pb-0.5">
               {trimmed.replace('### ', '')}
             </h4>
           );
         }
         if (trimmed.startsWith('## ')) {
           return (
-            <h3 key={idx} className="text-slate-900 font-extrabold text-base pt-2 pb-1">
+            <h3
+              key={idx}
+              className="text-[#232220] font-display font-black text-base pt-2 pb-1"
+            >
               {trimmed.replace('## ', '')}
             </h3>
           );
         }
 
-        const isBullet = trimmed.startsWith('- ') || trimmed.startsWith('* ');
+        const isBullet =
+          trimmed.startsWith('- ') || trimmed.startsWith('* ') || trimmed.startsWith('• ');
         const cleanLine = isBullet ? trimmed.substring(2) : trimmed;
 
         const parts = cleanLine.split(/(\*\*.*?\*\*|`.*?`)/g);
         const formattedParts = parts.map((part, pIdx) => {
           if (part.startsWith('**') && part.endsWith('**')) {
             return (
-              <strong key={pIdx} className="text-slate-900 font-bold">
+              <strong key={pIdx} className="text-[#232220] font-extrabold">
                 {part.slice(2, -2)}
               </strong>
             );
@@ -75,7 +78,7 @@ function renderFormattedText(text: string) {
             return (
               <code
                 key={pIdx}
-                className="px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 font-mono text-xs"
+                className="px-1.5 py-0.5 rounded bg-[#E5DEC9] border border-[#232220]/35 text-[#232220] font-mono text-xs font-bold"
               >
                 {part.slice(1, -1)}
               </code>
@@ -87,7 +90,7 @@ function renderFormattedText(text: string) {
         if (isBullet) {
           return (
             <div key={idx} className="flex items-start space-x-2 pl-1">
-              <span className="text-violet-600 font-bold mt-0.5">•</span>
+              <span className="text-[#3B7A9E] font-extrabold mt-0.5">•</span>
               <span className="flex-1">{formattedParts}</span>
             </div>
           );
@@ -103,7 +106,8 @@ export const AskAiPage: React.FC<AskAiPageProps> = ({
   meetings,
   fixedMeeting,
   initialPrompt,
-  onClearInitialPrompt
+  onClearInitialPrompt,
+  onSelectCitation
 }) => {
   const [selectedMeetingId, setSelectedMeetingId] = useState<string>(
     fixedMeeting ? fixedMeeting.id : 'ALL'
@@ -185,32 +189,32 @@ export const AskAiPage: React.FC<AskAiPageProps> = ({
       : null;
 
   return (
-    <div className="flex flex-col h-full space-y-5">
-      {/* Header Banner */}
+    <div className="flex flex-col h-full space-y-4">
+      {/* Header Banner (matches approved Screen 7) */}
       {!fixedMeeting && (
-        <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-[#f3effe] via-[#ebe4ff] to-[#e4dcff] border border-violet-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-2xs">
+        <div className="p-5 sm:p-6 vx-sketch-card flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center space-x-2 text-violet-600 text-[11px] font-extrabold uppercase tracking-wider">
+            <div className="flex items-center space-x-2 text-[#E2725B] text-[11px] font-extrabold uppercase tracking-wider">
               <Sparkles className="w-4 h-4" />
               <span>Vinxa AI Meeting Assistant</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-display font-black text-[#232220] tracking-tight">
               Ask Anything Across Your Past Meetings
             </h1>
-            <p className="text-slate-600 text-xs">
-              Get instant, clear answers based on your saved meeting transcripts, confirmed decisions, and action items.
+            <p className="text-[#57534E] text-xs font-semibold">
+              Get instant answers grounded in your saved meeting transcripts, confirmed decisions, and Jira action items.
             </p>
           </div>
 
           {/* Scope Selector */}
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <div className="flex items-center space-x-2 bg-white border border-violet-200 rounded-xl px-3.5 py-2 shadow-2xs flex-1 sm:flex-initial min-w-0">
-              <Filter className="w-3.5 h-3.5 text-violet-600 shrink-0" />
-              <span className="text-xs text-slate-500 font-medium shrink-0">Scope:</span>
+            <div className="flex items-center space-x-2 vx-sketch-input px-3 py-1.5 flex-1 sm:flex-initial min-w-0">
+              <Filter className="w-3.5 h-3.5 text-[#3B7A9E] shrink-0" />
+              <span className="text-xs text-[#57534E] font-bold shrink-0">Scope:</span>
               <select
                 value={selectedMeetingId}
                 onChange={(e) => setSelectedMeetingId(e.target.value)}
-                className="bg-transparent text-xs font-bold text-slate-800 focus:outline-none w-full sm:max-w-[230px] truncate"
+                className="bg-transparent text-xs font-extrabold text-[#232220] focus:outline-none w-full sm:max-w-[230px] truncate cursor-pointer"
               >
                 <option value="ALL">All Past Meetings ({meetings.length} sessions)</option>
                 {meetings.map((m) => (
@@ -223,27 +227,43 @@ export const AskAiPage: React.FC<AskAiPageProps> = ({
 
             {messages.length > 0 && (
               <button
+                type="button"
                 onClick={handleClear}
                 title="Clear conversation"
-                className="p-2.5 rounded-xl bg-white hover:bg-violet-50 text-slate-700 border border-slate-200 transition text-xs font-semibold flex items-center space-x-1.5 cursor-pointer"
+                className="vx-ink-btn text-sm py-1.5 px-3"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Clear</span>
+                <span>Clear Chat</span>
               </button>
             )}
           </div>
         </div>
       )}
 
-      {/* Main Chat Container */}
-      <div className="flex-1 rounded-3xl bg-white border border-slate-200/80 shadow-2xs flex flex-col overflow-hidden min-h-[440px] sm:min-h-[480px]">
+      {/* Torn Masking-Tape Starter Prompt Chips Row (matches Screen 7) */}
+      <div className="flex flex-wrap items-center gap-2.5">
+        {STARTER_QUESTIONS.map((q, idx) => (
+          <button
+            key={idx}
+            type="button"
+            onClick={() => handleAsk(q)}
+            className="px-3.5 py-2 rounded-lg bg-[#E5DEC9] hover:bg-[#88C9B9]/65 border-[1.5px] border-[#232220] shadow-[1.5px_2px_0px_rgba(35,34,32,0.15)] text-xs font-hand font-bold text-[#232220] flex items-center gap-1.5 transition cursor-pointer text-left"
+          >
+            <span>{q}</span>
+            <ArrowRight className="w-3 h-3 shrink-0" />
+          </button>
+        ))}
+      </div>
+
+      {/* Main Sketchbook Chat Container */}
+      <div className="flex-1 vx-sketch-card flex flex-col overflow-hidden min-h-[430px] sm:min-h-[470px]">
         {/* Scope status bar */}
-        <div className="px-4 sm:px-5 py-3 bg-[#fbfaff] border-b border-slate-200/70 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center space-x-2 text-slate-500 min-w-0">
-            <ShieldCheck className="w-4 h-4 text-violet-600 shrink-0" />
+        <div className="px-4 sm:px-5 py-2.5 bg-[#E5DEC9]/65 border-b border-dashed border-[#232220]/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center space-x-2 text-[#57534E] min-w-0">
+            <ShieldCheck className="w-4 h-4 text-[#3B7A9E] shrink-0" />
             <span className="truncate">
-              Searching in:{' '}
-              <strong className="text-slate-800">
+              Searching journal:{' '}
+              <strong className="text-[#232220]">
                 {activeScopeMeeting
                   ? `"${activeScopeMeeting.title}"`
                   : `All Past Meetings (${meetings.length} sessions)`}
@@ -252,8 +272,9 @@ export const AskAiPage: React.FC<AskAiPageProps> = ({
           </div>
           {fixedMeeting && messages.length > 0 && (
             <button
+              type="button"
               onClick={handleClear}
-              className="text-slate-500 hover:text-violet-700 flex items-center space-x-1 text-xs font-semibold shrink-0"
+              className="text-[#232220] hover:text-[#E2725B] flex items-center space-x-1 text-xs font-extrabold shrink-0 cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Reset Chat</span>
@@ -262,73 +283,83 @@ export const AskAiPage: React.FC<AskAiPageProps> = ({
         </div>
 
         {/* Messages Area */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 sm:space-y-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
           {messages.length === 0 ? (
-            <div className="py-6 sm:py-8 max-w-2xl mx-auto text-center space-y-6">
-              <div className="w-14 h-14 rounded-2xl bg-violet-100 border border-violet-200 flex items-center justify-center mx-auto text-violet-600 shadow-sm">
-                <Bot className="w-7 h-7" />
+            <div className="py-10 max-w-xl mx-auto text-center space-y-3">
+              <div className="flex justify-center">
+                <VinxaCoastalEmblem size={58} />
               </div>
-
-              <div className="space-y-2">
-                <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
-                  {activeScopeMeeting
-                    ? `Ask AI about "${activeScopeMeeting.title}"`
-                    : 'What would you like to know from your past meetings?'}
-                </h3>
-                <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-                  Vinxa AI reviews your meeting conversations, confirmed decisions, and action items to give you clear, comprehensive explanations.
-                </p>
-              </div>
-
-              {/* Starter Question Chips */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left pt-2">
-                {STARTER_QUESTIONS.map((q, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => handleAsk(q)}
-                    className="p-3.5 rounded-2xl bg-[#fbfaff] hover:bg-violet-50/70 border border-slate-200/80 hover:border-violet-300 transition group flex items-start justify-between gap-2 cursor-pointer"
-                  >
-                    <div className="flex items-start space-x-2.5">
-                      <MessageSquare className="w-4 h-4 text-violet-600 shrink-0 mt-0.5" />
-                      <span className="text-xs text-slate-700 group-hover:text-slate-950 font-semibold leading-snug">
-                        {q}
-                      </span>
-                    </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-violet-600 shrink-0 mt-0.5 transition" />
-                  </button>
-                ))}
-              </div>
+              <h3 className="text-lg sm:text-xl font-display font-black text-[#232220]">
+                {activeScopeMeeting
+                  ? `Ask AI about "${activeScopeMeeting.title}"`
+                  : 'What would you like to know from your meeting journal?'}
+              </h3>
+              <p className="text-xs text-[#57534E] max-w-md mx-auto leading-relaxed">
+                Click any torn-paper starter prompt above or type your own question below to search across transcripts, decisions, and Jira deliverables.
+              </p>
             </div>
           ) : (
             messages.map((msg) => (
               <div
                 key={msg.id}
-                className={`flex items-start gap-2.5 sm:gap-3.5 ${
+                className={`flex items-start gap-3 ${
                   msg.role === 'user' ? 'justify-end' : 'justify-start'
                 }`}
               >
-                {msg.role === 'assistant' && (
-                  <div className="w-8 h-8 rounded-xl bg-violet-100 border border-violet-200 flex items-center justify-center text-violet-600 shrink-0 mt-1">
-                    <Sparkles className="w-4 h-4" />
-                  </div>
-                )}
+                {msg.role === 'assistant' && <VinxaCoastalEmblem size={34} className="mt-1" />}
 
                 <div
-                  className={`max-w-3xl rounded-2xl p-3.5 sm:p-4 break-words ${
+                  className={`max-w-3xl rounded-2xl p-4 break-words border-[1.5px] border-[#232220] shadow-[2.5px_3px_0px_rgba(35,34,32,0.14)] ${
                     msg.role === 'user'
-                      ? 'bg-gradient-to-r from-violet-600 to-purple-600 text-white font-medium ml-4 sm:ml-12 shadow-sm'
-                      : 'bg-[#fbfaff] border border-slate-200/90 text-slate-800 mr-2 sm:mr-4 flex-1 min-w-0'
+                      ? 'bg-[#E5DEC9] text-[#232220] font-semibold ml-4 sm:ml-12'
+                      : 'bg-[#FAF7F2] text-[#232220] mr-2 sm:mr-4 flex-1 min-w-0 space-y-3'
                   }`}
                 >
                   {msg.role === 'user' ? (
-                    <p className="text-sm leading-relaxed">{msg.content}</p>
+                    <div className="space-y-1">
+                      <div className="text-[10px] font-hand text-[#57534E] text-right">
+                        You · {msg.timestamp}
+                      </div>
+                      <p className="text-sm leading-relaxed">{msg.content}</p>
+                    </div>
                   ) : (
-                    renderFormattedText(msg.content)
+                    <>
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-dashed border-[#232220]/20">
+                        <span className="font-display font-black text-sm text-[#232220]">
+                          Vinxa AI
+                        </span>
+                        {msg.responseMeta && (
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#88C9B9] border border-[#232220] text-[10px] font-extrabold text-[#232220]">
+                            {msg.responseMeta.confidence} CONFIDENCE ·{' '}
+                            {msg.responseMeta.meetingsAnalyzed} Meetings Analyzed
+                          </span>
+                        )}
+                      </div>
+
+                      {renderFormattedText(msg.content)}
+
+                      {msg.responseMeta?.citations &&
+                        msg.responseMeta.citations.length > 0 &&
+                        onSelectCitation && (
+                          <div className="pt-2 flex flex-wrap gap-2">
+                            {msg.responseMeta.citations.slice(0, 3).map((cit, cIdx) => (
+                              <button
+                                key={cIdx}
+                                type="button"
+                                onClick={() => onSelectCitation(cit.meetingId, cit.segmentId)}
+                                className="vx-tape-tag hover:bg-[#88C9B9] cursor-pointer text-[#3B7A9E]"
+                              >
+                                ▷ Jump to {cit.meetingTitle} →
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                    </>
                   )}
                 </div>
 
                 {msg.role === 'user' && (
-                  <div className="w-8 h-8 rounded-xl bg-violet-100 border border-violet-200 flex items-center justify-center text-violet-700 shrink-0 mt-1">
+                  <div className="w-8 h-8 rounded-full bg-[#7C93A6] border-[1.5px] border-[#232220] flex items-center justify-center text-[#FAF7F2] shrink-0 mt-1">
                     <User className="w-4 h-4" />
                   </div>
                 )}
@@ -338,20 +369,16 @@ export const AskAiPage: React.FC<AskAiPageProps> = ({
 
           {isLoading && (
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-xl bg-violet-100 border border-violet-200 flex items-center justify-center text-violet-600 shrink-0">
-                <Sparkles className="w-4 h-4 animate-spin" />
-              </div>
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-[#fbfaff] border border-slate-200 text-xs text-slate-600 flex items-center space-x-2">
-                <span className="w-2 h-2 rounded-full bg-violet-600 animate-ping shrink-0" />
-                <span>
-                  Reviewing your meeting notes, decisions, and action items...
-                </span>
+              <VinxaCoastalEmblem size={34} />
+              <div className="p-3.5 sm:p-4 rounded-xl bg-[#E5DEC9]/75 border-[1.5px] border-[#232220] text-xs font-bold text-[#232220] flex items-center space-x-2">
+                <span className="w-2 h-2 rounded-full bg-[#E2725B] animate-ping shrink-0" />
+                <span>Reviewing your meeting journal, decisions, and Jira tasks...</span>
               </div>
             </div>
           )}
 
           {error && (
-            <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-600">
+            <div className="p-3.5 rounded-xl bg-[#E2725B]/20 border-[1.5px] border-[#E2725B] text-xs font-bold text-[#232220]">
               {error}
             </div>
           )}
@@ -359,13 +386,13 @@ export const AskAiPage: React.FC<AskAiPageProps> = ({
           <div ref={bottomRef} />
         </div>
 
-        {/* Input Form */}
+        {/* Bottom Sketchbook Prompt Bar */}
         <form
           onSubmit={(e) => {
             e.preventDefault();
             handleAsk();
           }}
-          className="p-3 sm:p-4 bg-[#fbfaff] border-t border-slate-200/80 flex flex-col xs:flex-row items-stretch xs:items-center gap-2.5 sm:gap-3"
+          className="p-3 sm:p-4 bg-[#FAF7F2] border-t-[1.5px] border-[#232220] flex flex-col xs:flex-row items-stretch xs:items-center gap-2.5 sm:gap-3"
         >
           <input
             type="text"
@@ -375,17 +402,17 @@ export const AskAiPage: React.FC<AskAiPageProps> = ({
             placeholder={
               activeScopeMeeting
                 ? `Ask a question about "${activeScopeMeeting.title}"...`
-                : 'Ask any question across your meetings...'
+                : 'Ask a question across your transcripts, decisions, and action items...'
             }
-            className="flex-1 bg-white border border-slate-200 focus:border-violet-400 rounded-xl px-3.5 sm:px-4 py-3 text-xs text-slate-800 placeholder-slate-400 focus:outline-none transition min-w-0"
+            className="flex-1 vx-sketch-input px-3.5 sm:px-4 py-2.5 text-xs font-semibold min-w-0"
           />
           <button
             type="submit"
             disabled={!question.trim() || isLoading}
-            className="px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 disabled:opacity-40 text-white font-bold text-xs flex items-center justify-center space-x-2 shadow-md shadow-violet-500/20 transition shrink-0 cursor-pointer"
+            className="vx-torn-btn vx-torn-coral py-2.5 px-5 shrink-0"
           >
             <Send className="w-3.5 h-3.5" />
-            <span>Ask AI</span>
+            <span>Ask Vinxa →</span>
           </button>
         </form>
       </div>

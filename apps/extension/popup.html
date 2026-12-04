@@ -4,20 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vinxa — Live Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Nunito:wght@500;600;700;800&family=Patrick+Hand&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
-        --bg-base: #f7f6fc;
-        --bg-surface: #ffffff;
-        --bg-elevated: #f3effe;
-        --border-subtle: #e5e0f5;
-        --border-focus: #8b5cf6;
-        --text-primary: #1e1b4b;
-        --text-secondary: #64748b;
-        --text-muted: #94a3b8;
-        --accent: #7c3aed;
-        --accent-hover: #6d28d9;
-        --danger: #ef4444;
-        --warning: #f59e0b;
+        --paper-base: #F2ECE1;
+        --paper-card: #FAF7F2;
+        --paper-dimmed: #E5DEC9;
+        --ink-primary: #232220;
+        --ink-secondary: #57534E;
+        --steel-sky: #7C93A6;
+        --coral-reef: #E2725B;
+        --sea-glass: #88C9B9;
+        --deep-ocean: #3B7A9E;
+        --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+        --font-hand: "Patrick Hand", "Segoe Print", "Bradley Hand", cursive, sans-serif;
+        --font-sans: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       }
 
       * {
@@ -27,19 +33,24 @@
       }
 
       body {
-        width: 375px;
-        background-color: var(--bg-base);
-        color: var(--text-primary);
-        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+        width: 382px;
+        background-color: var(--paper-base);
+        background-image:
+          radial-gradient(ellipse at 100% 0%, rgba(35, 34, 32, 0.08) 0%, transparent 48%),
+          radial-gradient(ellipse at 0% 100%, rgba(136, 201, 185, 0.16) 0%, transparent 52%),
+          url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+        color: var(--ink-primary);
+        font-family: var(--font-sans);
         -webkit-font-smoothing: antialiased;
         overflow-x: hidden;
       }
 
       .vx-shell {
-        padding: 16px;
+        padding: 15px 15px 16px;
         display: flex;
         flex-direction: column;
         gap: 11px;
+        position: relative;
       }
 
       /* Top Header */
@@ -48,7 +59,7 @@
         align-items: center;
         justify-content: space-between;
         padding-bottom: 11px;
-        border-bottom: 1px solid var(--border-subtle);
+        border-bottom: 1.5px dashed rgba(35, 34, 32, 0.26);
       }
 
       .vx-brand {
@@ -58,68 +69,70 @@
       }
 
       .vx-logo {
-        width: 30px;
-        height: 30px;
-        border-radius: 10px;
-        background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+        width: 34px;
+        height: 34px;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #ffffff;
-        font-weight: 800;
-        font-size: 15px;
-        box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+        flex-shrink: 0;
+        filter: drop-shadow(2px 2px 0px #232220);
       }
 
       .vx-title-group {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 7px;
       }
 
       .vx-title {
-        font-size: 15px;
-        font-weight: 800;
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 900;
         letter-spacing: -0.02em;
-        color: var(--text-primary);
+        color: var(--ink-primary);
+        text-shadow: 1.5px 1.5px 0px var(--paper-dimmed);
       }
 
       .vx-subtitle {
-        font-size: 10px;
-        font-weight: 700;
-        padding: 2px 8px;
-        border-radius: 999px;
-        background: #ede9fe;
-        color: #6d28d9;
+        font-family: var(--font-hand);
+        font-size: 11.5px;
+        letter-spacing: 0.03em;
+        padding: 1.5px 8px;
+        border-radius: 6px;
+        background: var(--sea-glass);
+        color: var(--ink-primary);
+        border: 1.5px solid var(--ink-primary);
+        box-shadow: 1.5px 1.5px 0px var(--ink-primary);
+        transform: rotate(-1.5deg);
       }
 
       .vx-pill {
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        padding: 3.5px 9px;
+        padding: 3px 9px;
         border-radius: 999px;
-        font-size: 10px;
+        font-family: var(--font-hand);
+        font-size: 11.5px;
         font-weight: 700;
-        letter-spacing: 0.02em;
+        letter-spacing: 0.03em;
+        border: 1.5px solid var(--ink-primary);
+        box-shadow: 1.5px 1.5px 0px var(--ink-primary);
       }
 
       .vx-pill-auth {
-        background: #ecfdf5;
-        color: #047857;
-        border: 1px solid #a7f3d0;
+        background: var(--sea-glass);
+        color: var(--ink-primary);
       }
 
       .vx-pill-warn {
-        background: #fffbeb;
-        color: #b45309;
-        border: 1px solid #fde68a;
+        background: var(--paper-dimmed);
+        color: var(--ink-primary);
       }
 
       .vx-pill-live {
-        background: #fef2f2;
-        color: #dc2626;
-        border: 1px solid #fecaca;
+        background: var(--coral-reef);
+        color: var(--paper-card);
       }
 
       .vx-dot {
@@ -127,6 +140,7 @@
         height: 7px;
         border-radius: 50%;
         background: currentColor;
+        border: 1px solid rgba(35, 34, 32, 0.35);
       }
 
       .vx-dot-pulse {
@@ -135,29 +149,31 @@
 
       @keyframes vxPulse {
         0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.35; transform: scale(1.2); }
+        50% { opacity: 0.4; transform: scale(1.25); }
       }
 
-      /* Surface Cards */
+      /* Hand-Inked Scrapbook Surface Cards */
       .vx-card {
-        background: var(--bg-surface);
-        border: 1px solid var(--border-subtle);
-        border-radius: 16px;
-        padding: 12px 13px;
+        background: var(--paper-card);
+        border: 1.5px solid var(--ink-primary);
+        border-radius: 15px;
+        padding: 11px 13px;
         display: flex;
         flex-direction: column;
         gap: 8px;
-        box-shadow: 0 2px 10px rgba(109, 40, 217, 0.04);
+        box-shadow: 3px 3px 0px var(--ink-primary);
       }
 
       .vx-card-live {
-        background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
-        border: 1px solid #fecaca;
+        background: var(--paper-card);
+        border: 2px solid var(--ink-primary);
+        box-shadow: 3px 3px 0px var(--coral-reef), 5px 5px 0px var(--ink-primary);
       }
 
       .vx-card-paused {
-        background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
-        border: 1px solid #fde68a;
+        background: var(--paper-dimmed);
+        border: 1.5px solid var(--ink-primary);
+        box-shadow: 3px 3px 0px var(--steel-sky), 4.5px 4.5px 0px var(--ink-primary);
       }
 
       .vx-row-between {
@@ -168,11 +184,12 @@
       }
 
       .vx-label {
-        font-size: 10px;
-        font-weight: 800;
+        font-family: var(--font-hand);
+        font-size: 12px;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #7c3aed;
+        letter-spacing: 0.06em;
+        color: var(--deep-ocean);
       }
 
       /* Account Bar */
@@ -180,11 +197,11 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        background: #ffffff;
-        border: 1px solid var(--border-subtle);
+        background: var(--paper-card);
+        border: 1.5px solid var(--ink-primary);
         border-radius: 12px;
-        padding: 7px 11px;
-        box-shadow: 0 1px 4px rgba(109, 40, 217, 0.03);
+        padding: 6.5px 11px;
+        box-shadow: 2px 2px 0px var(--ink-primary);
       }
 
       .vx-user-info {
@@ -195,13 +212,14 @@
       }
 
       .vx-avatar {
-        width: 24px;
-        height: 24px;
+        width: 25px;
+        height: 25px;
         border-radius: 999px;
-        background: #ede9fe;
-        border: 1px solid #ddd6fe;
-        color: #6d28d9;
-        font-size: 10px;
+        background: var(--sea-glass);
+        border: 1.5px solid var(--ink-primary);
+        color: var(--ink-primary);
+        font-family: var(--font-display);
+        font-size: 10.5px;
         font-weight: 800;
         display: flex;
         align-items: center;
@@ -212,110 +230,141 @@
       .vx-email {
         font-size: 11.5px;
         font-weight: 700;
-        color: var(--text-primary);
+        color: var(--ink-primary);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
 
-      /* Form Controls */
+      /* Warm Sand Form Controls */
       .vx-select, .vx-input {
         width: 100%;
-        background: #f7f6fc;
-        color: var(--text-primary);
-        border: 1px solid #ddd6fe;
+        background: var(--paper-dimmed);
+        color: var(--ink-primary);
+        border: 1.5px solid var(--ink-primary);
         border-radius: 10px;
-        padding: 7.5px 10px;
+        padding: 7px 10px;
+        font-family: var(--font-sans);
         font-size: 11.5px;
-        font-weight: 600;
+        font-weight: 700;
         outline: none;
+        box-shadow: inset 0 1px 2px rgba(35, 34, 32, 0.08);
         transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
       }
 
       .vx-select:focus, .vx-input:focus {
-        background: #ffffff;
-        border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+        background: var(--paper-card);
+        border-color: var(--deep-ocean);
+        box-shadow: 2px 2px 0px var(--ink-primary);
       }
 
-      /* Buttons */
+      /* Torn Construction Paper & Hand-Inked Buttons */
       .vx-btn {
-        border: none;
-        border-radius: 11px;
-        padding: 10px 14px;
-        font-size: 12px;
+        border: 1.5px solid var(--ink-primary);
+        border-radius: 12px;
+        padding: 9px 14px;
+        font-family: var(--font-hand);
+        font-size: 14px;
+        letter-spacing: 0.02em;
         font-weight: 700;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 6px;
+        gap: 7px;
         width: 100%;
+        box-shadow: 3px 3px 0px var(--ink-primary);
+      }
+
+      .vx-btn:hover:not(:disabled) {
+        transform: translate(-1px, -1px);
+        box-shadow: 4px 4px 0px var(--ink-primary);
+      }
+
+      .vx-btn:active:not(:disabled) {
+        transform: translate(1.5px, 1.5px);
+        box-shadow: 1px 1px 0px var(--ink-primary);
       }
 
       .vx-btn:disabled {
-        opacity: 0.45;
+        opacity: 0.5;
         cursor: not-allowed;
+        box-shadow: 1.5px 1.5px 0px rgba(35, 34, 32, 0.45);
       }
 
       .vx-btn-primary {
-        background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
-        color: #ffffff;
-        box-shadow: 0 4px 14px rgba(124, 58, 237, 0.26);
-      }
-
-      .vx-btn-primary:hover:not(:disabled) {
-        background: linear-gradient(135deg, #6d28d9 0%, #5b21b6 100%);
-        transform: translateY(-0.5px);
+        background: linear-gradient(95deg, #88C9B9 0%, #7C93A6 100%);
+        color: var(--ink-primary);
       }
 
       .vx-btn-secondary {
-        background: #f4f3f9;
-        color: #334155;
-        border: 1px solid #e2ddf5;
+        background: var(--paper-card);
+        color: var(--ink-primary);
+        box-shadow: 2px 2px 0px var(--ink-primary);
       }
 
       .vx-btn-secondary:hover:not(:disabled) {
-        background: #ede9fe;
-        color: #5b21b6;
+        background: var(--paper-dimmed);
       }
 
       .vx-btn-danger {
-        background: #fef2f2;
-        color: #dc2626;
-        border: 1px solid #fecaca;
+        background: var(--coral-reef);
+        color: var(--paper-card);
       }
 
-      .vx-btn-danger:hover:not(:disabled) {
-        background: #fee2e2;
-        color: #b91c1c;
+      .vx-btn-danger-ripple {
+        position: relative;
+        animation: vxCoralRipple 1.8s infinite;
+      }
+
+      @keyframes vxCoralRipple {
+        0% { box-shadow: 3px 3px 0px #232220, 0 0 0 0 rgba(226, 114, 91, 0.45); }
+        70% { box-shadow: 3px 3px 0px #232220, 0 0 0 7px rgba(226, 114, 91, 0); }
+        100% { box-shadow: 3px 3px 0px #232220, 0 0 0 0 rgba(226, 114, 91, 0); }
       }
 
       .vx-btn-warn {
-        background: #fffbeb;
-        color: #b45309;
-        border: 1px solid #fde68a;
+        background: var(--paper-dimmed);
+        color: var(--ink-primary);
+        box-shadow: 2px 2px 0px var(--ink-primary);
       }
 
       .vx-btn-warn:hover:not(:disabled) {
-        background: #fef3c7;
+        background: #ddd3ba;
       }
 
       .vx-btn-ghost {
         background: transparent;
-        border: none;
-        color: var(--text-secondary);
-        font-size: 11px;
+        border: 1px solid transparent;
+        color: var(--ink-secondary);
+        font-family: var(--font-hand);
+        font-size: 12.5px;
         font-weight: 700;
         cursor: pointer;
-        padding: 4px 7px;
+        padding: 3px 7px;
         border-radius: 7px;
+        transition: all 0.12s ease;
       }
 
       .vx-btn-ghost:hover {
-        color: #6d28d9;
-        background: #ede9fe;
+        color: var(--ink-primary);
+        background: var(--paper-dimmed);
+        border-color: var(--ink-primary);
+      }
+
+      .vx-mic-badge {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--coral-reef);
+        border: 1.5px solid var(--ink-primary);
+        color: var(--paper-card);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        flex-shrink: 0;
       }
 
       .vx-grid-2 {
@@ -334,40 +383,57 @@
         display: flex;
         align-items: flex-start;
         gap: 9px;
-        padding: 10px 11px;
+        padding: 9px 11px;
         border-radius: 12px;
-        background: #f5f3ff;
-        border: 1px solid #ddd6fe;
+        background: var(--paper-dimmed);
+        border: 1.5px dashed var(--ink-primary);
         font-size: 11px;
-        color: #475569;
-        font-weight: 500;
-        line-height: 1.45;
+        color: var(--ink-primary);
+        font-weight: 600;
+        line-height: 1.42;
         cursor: pointer;
       }
 
       .vx-consent-box input {
         margin-top: 2px;
-        accent-color: var(--accent);
+        accent-color: var(--coral-reef);
+        width: 15px;
+        height: 15px;
         cursor: pointer;
+        flex-shrink: 0;
       }
 
       .vx-meter-track {
         flex: 1;
-        height: 6px;
-        background: #e2e8f0;
+        height: 8px;
+        background: var(--paper-dimmed);
+        border: 1px solid var(--ink-primary);
         border-radius: 999px;
         overflow: hidden;
       }
 
       .vx-meter-fill {
         height: 100%;
-        background: linear-gradient(90deg, #8b5cf6, #6d28d9);
+        background: linear-gradient(90deg, var(--sea-glass), var(--deep-ocean));
         transition: width 0.1s ease-out;
       }
 
+      .vx-consent-strip {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 8px;
+        border-radius: 8px;
+        background: var(--paper-base);
+        border: 1px dashed rgba(35, 34, 32, 0.35);
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--ink-secondary);
+      }
+
       .vx-footer {
-        padding-top: 10px;
-        border-top: 1px solid var(--border-subtle);
+        padding-top: 9px;
+        border-top: 1.5px dashed rgba(35, 34, 32, 0.26);
         display: flex;
         align-items: center;
         justify-content: space-between;

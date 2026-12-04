@@ -34,7 +34,7 @@ export const PlatformIcon: React.FC<{ platform: Platform; className?: string }> 
 
   return (
     <div
-      className={`${className} rounded-xl bg-white border border-slate-200/80 flex items-center justify-center shrink-0 shadow-2xs p-1.5`}
+      className={`${className} rounded-xl bg-[#FAF7F2] border-[1.5px] border-[#232220] flex items-center justify-center shrink-0 shadow-[2px_2px_0px_rgba(35,34,32,0.14)] p-1.5`}
       title={title}
     >
       <img src={iconUrl} alt={title} className="w-full h-full object-contain" />
@@ -46,13 +46,13 @@ export const PlatformBadge: React.FC<PlatformBadgeProps> = ({ platform }) => {
   const getStyle = () => {
     switch (platform) {
       case 'GOOGLE_MEET':
-        return 'text-emerald-700 bg-emerald-50 border-emerald-200/80';
+        return 'text-[#232220] bg-[#88C9B9]/45 border-[#232220]';
       case 'MICROSOFT_TEAMS':
-        return 'text-indigo-700 bg-indigo-50 border-indigo-200/80';
+        return 'text-[#232220] bg-[#7C93A6]/35 border-[#232220]';
       case 'ZOOM':
-        return 'text-sky-700 bg-sky-50 border-sky-200/80';
+        return 'text-[#232220] bg-[#E5DEC9] border-[#232220]';
       default:
-        return 'text-slate-600 bg-slate-100 border-slate-200';
+        return 'text-[#57534E] bg-[#E5DEC9] border-[#232220]';
     }
   };
 
@@ -61,7 +61,7 @@ export const PlatformBadge: React.FC<PlatformBadgeProps> = ({ platform }) => {
       case 'GOOGLE_MEET':
         return 'Google Meet';
       case 'MICROSOFT_TEAMS':
-        return 'Teams';
+        return 'MS Teams';
       case 'ZOOM':
         return 'Zoom';
       default:
@@ -71,7 +71,7 @@ export const PlatformBadge: React.FC<PlatformBadgeProps> = ({ platform }) => {
 
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-semibold border ${getStyle()}`}
+      className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${getStyle()}`}
     >
       {getLabel()}
     </span>

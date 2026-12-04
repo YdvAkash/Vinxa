@@ -13,6 +13,12 @@ import {
   UserPlus,
   LogIn
 } from 'lucide-react';
+import {
+  VinxaCoastalEmblem,
+  PalmCornerShadows,
+  ConsentVerifiedStamp,
+  WaveDoodle
+} from '../components/ui/CoastalArtwork';
 
 interface AuthPageProps {
   onAuthSuccess: (user: AuthUser) => void;
@@ -80,42 +86,40 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onAuthSuccess }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f6fc] text-slate-900 flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden">
-      {/* Ambient Lavender Glows */}
-      <div className="absolute -top-40 -left-40 w-96 h-96 bg-violet-400/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-purple-400/20 rounded-full blur-3xl pointer-events-none" />
+    <div className="min-h-screen text-[#232220] flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden">
+      <PalmCornerShadows />
 
-      <div className="w-full max-w-md space-y-6 relative z-10">
-        {/* Brand Header */}
-        <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-700 flex items-center justify-center mx-auto text-white font-extrabold text-xl shadow-lg shadow-violet-500/25">
-            V
+      <div className="w-full max-w-md space-y-6 relative z-10 my-6">
+        {/* Coastal Scrapbook Hero Header */}
+        <div className="text-center space-y-2.5">
+          <div className="flex justify-center">
+            <VinxaCoastalEmblem size={76} />
           </div>
-          <div className="flex items-center justify-center space-x-2">
-            <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Vinxa</h1>
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-700">
-              Live Intelligence
-            </span>
-          </div>
-          <p className="text-xs text-slate-500">
-            Real-time multi-language meeting captions, decisions & AI Copilot
+          <h1 className="text-3xl sm:text-[34px] vx-retro-title uppercase tracking-tight pt-1">
+            WELCOME TO VINXA
+          </h1>
+          <p className="text-base font-hand text-[#57534E]">
+            Real-time multi-language meeting captions, decisions &amp; AI Copilot
           </p>
+          <div className="flex justify-center">
+            <WaveDoodle className="w-16 h-4 opacity-80" />
+          </div>
         </div>
 
-        {/* Auth Card */}
-        <div className="p-5 sm:p-7 rounded-3xl bg-white border border-slate-200/90 shadow-xl shadow-violet-500/5 space-y-6">
-          {/* Mode Tabs */}
-          <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#f4f3f9] border border-slate-200/70">
+        {/* Hand-Inked Sketchbook Auth Card */}
+        <div className="p-5 sm:p-7 vx-sketch-card space-y-5">
+          {/* Segmented Mode Tabs on Recessed Sand Paper */}
+          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#E5DEC9] border-[1.5px] border-[#232220]">
             <button
               type="button"
               onClick={() => {
                 setMode('login');
                 setError(null);
               }}
-              className={`py-2.5 rounded-xl text-xs font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer ${
+              className={`py-2 rounded-lg text-sm font-hand flex items-center justify-center space-x-1.5 transition cursor-pointer ${
                 mode === 'login'
-                  ? 'bg-gradient-to-r from-violet-600 to-purple-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#88C9B9] text-[#232220] border-[1.5px] border-[#232220] font-bold shadow-[1.5px_2px_0px_rgba(35,34,32,0.18)]'
+                  : 'text-[#57534E] hover:text-[#232220]'
               }`}
             >
               <LogIn className="w-3.5 h-3.5" />
@@ -127,10 +131,10 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onAuthSuccess }) => {
                 setMode('signup');
                 setError(null);
               }}
-              className={`py-2.5 rounded-xl text-xs font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer ${
+              className={`py-2 rounded-lg text-sm font-hand flex items-center justify-center space-x-1.5 transition cursor-pointer ${
                 mode === 'signup'
-                  ? 'bg-gradient-to-r from-violet-600 to-purple-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#88C9B9] text-[#232220] border-[1.5px] border-[#232220] font-bold shadow-[1.5px_2px_0px_rgba(35,34,32,0.18)]'
+                  : 'text-[#57534E] hover:text-[#232220]'
               }`}
             >
               <UserPlus className="w-3.5 h-3.5" />
@@ -139,49 +143,51 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onAuthSuccess }) => {
           </div>
 
           {error && (
-            <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-600 flex items-start space-x-2">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-xl bg-[#E2725B]/15 border-[1.5px] border-[#E2725B] text-xs font-bold text-[#232220] flex items-start space-x-2">
+              <AlertCircle className="w-4 h-4 text-[#E2725B] shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 block">Email Address</label>
+              <label className="text-sm font-hand font-bold text-[#232220] block">
+                Email Address
+              </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-[#57534E] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  className="w-full bg-[#fbfaff] border border-slate-200 focus:border-violet-500 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none transition"
+                  className="w-full vx-sketch-input pl-10 pr-4 py-2.5 text-xs font-semibold"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 block">
+              <label className="text-sm font-hand font-bold text-[#232220] block">
                 Password{' '}
                 {mode === 'signup' && (
-                  <span className="text-slate-400 font-normal">(min 8 chars)</span>
+                  <span className="text-[#57534E] font-normal text-xs">(min 8 chars)</span>
                 )}
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-[#57534E] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-[#fbfaff] border border-slate-200 focus:border-violet-500 rounded-xl pl-10 pr-10 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none transition"
+                  className="w-full vx-sketch-input pl-10 pr-10 py-2.5 text-xs font-semibold"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#57534E] hover:text-[#232220] cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -190,63 +196,72 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onAuthSuccess }) => {
 
             {mode === 'signup' && (
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-700 block">Confirm Password</label>
+                <label className="text-sm font-hand font-bold text-[#232220] block">
+                  Confirm Password
+                </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-[#57534E] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-[#fbfaff] border border-slate-200 focus:border-violet-500 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none transition"
+                    className="w-full vx-sketch-input pl-10 pr-4 py-2.5 text-xs font-semibold"
                   />
                 </div>
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 disabled:opacity-50 text-white font-bold text-xs flex items-center justify-center space-x-2 shadow-md shadow-violet-500/25 transition cursor-pointer"
-            >
-              <span>
-                {loading
-                  ? mode === 'login'
-                    ? 'Signing In...'
-                    : 'Creating Account...'
-                  : mode === 'login'
-                  ? 'Sign In to Workspace'
-                  : 'Create Vinxa Account'}
-              </span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="pt-1">
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full vx-torn-btn vx-torn-coral py-2.5"
+              >
+                <span>
+                  {loading
+                    ? mode === 'login'
+                      ? 'Signing In...'
+                      : 'Creating Account...'
+                    : mode === 'login'
+                    ? 'Sign In to Workspace'
+                    : 'Create Vinxa Account'}
+                </span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </form>
 
-          {/* Divider */}
+          {/* Dashed Sketch Divider */}
           <div className="relative flex py-1 items-center">
-            <div className="flex-grow border-t border-slate-200" />
-            <span className="flex-shrink mx-3 text-[11px] text-slate-400 uppercase tracking-wider font-semibold">
+            <div className="flex-grow border-t border-dashed border-[#232220]/30" />
+            <span className="flex-shrink mx-3 text-xs font-hand text-[#57534E] uppercase tracking-wider">
               Or Instant Access
             </span>
-            <div className="flex-grow border-t border-slate-200" />
+            <div className="flex-grow border-t border-dashed border-[#232220]/30" />
           </div>
 
           <button
             type="button"
             onClick={handleQuickDemoLogin}
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-xl bg-violet-50 hover:bg-violet-100/80 border border-violet-200 text-xs font-bold text-violet-700 flex items-center justify-center space-x-2 transition cursor-pointer text-center"
+            className="w-full vx-torn-btn vx-torn-sea py-2.5"
           >
-            <Sparkles className="w-4 h-4 text-violet-600 shrink-0" />
+            <Sparkles className="w-4 h-4 text-[#232220] shrink-0" />
             <span>Continue with Demo Workspace</span>
           </button>
         </div>
 
-        <div className="flex items-center justify-center space-x-2 text-[11px] text-slate-500 text-center">
-          <ShieldCheck className="w-3.5 h-3.5 text-violet-600 shrink-0" />
-          <span>Protected with enterprise-grade encryption & privacy controls</span>
+        <div className="flex items-center justify-center space-x-2 text-xs font-hand text-[#57534E] text-center">
+          <ShieldCheck className="w-4 h-4 text-[#3B7A9E] shrink-0" />
+          <span>Synced automatically with your Vinxa Live Chrome Extension</span>
         </div>
+      </div>
+
+      {/* Bottom-Right Coastal Privacy Stamp */}
+      <div className="hidden sm:block fixed bottom-5 right-6 z-10">
+        <ConsentVerifiedStamp />
       </div>
     </div>
   );

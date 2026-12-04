@@ -41,7 +41,7 @@ async function startMicCapture() {
       <div class="status-pill status-error">
         <span>Permission Denied or Microphone Unavailable</span>
       </div>
-      <p style="margin-top: 12px; margin-bottom: 0; font-size: 12.5px; color: #fca5a5;">
+      <p style="margin-top: 12px; margin-bottom: 0; font-size: 12.5px; color: #991b1b; font-weight: 700;">
         Click the site settings icon in the Chrome address bar and set Microphone to "Allow".
       </p>
     `;
@@ -58,7 +58,7 @@ function onPermissionGranted() {
     <div class="status-pill status-granted">
       <span>✓ Microphone Access Verified &amp; Enabled</span>
     </div>
-    <p style="margin-top: 14px; margin-bottom: 6px; font-size: 13px; color: #94a3b8;">
+    <p style="margin-top: 14px; margin-bottom: 6px; font-size: 13px; color: #57534E; font-weight: 600;">
       Speak now to test your input meter above. Your voice will be automatically mixed with tab audio during live meetings.
     </p>
   `;

@@ -13,6 +13,10 @@ import { api } from './services/api';
 import { Meeting, AuthUser, ActionItem, WebhookDispatchResult } from './types';
 import { parseJiraTaskDetails } from './components/meetings/ActionItemsView';
 import { CheckSquare, Square, ArrowUpRight, Send, Check } from 'lucide-react';
+import {
+  PalmCornerShadows,
+  EmptyBeachChairIllustration
+} from './components/ui/CoastalArtwork';
 
 export const App: React.FC = () => {
   const [publicShareToken] = useState<string | null>(() => {
@@ -289,7 +293,9 @@ export const App: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen flex bg-[#f7f6fc] text-slate-900">
+    <div className="min-h-screen flex text-[#232220] relative">
+      <PalmCornerShadows />
+
       <Sidebar
         currentTab={currentTab}
         onSelectTab={setCurrentTab}
@@ -299,7 +305,7 @@ export const App: React.FC = () => {
         meetingCount={meetings.length}
       />
 
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative z-10">
         <Navbar
           onSearch={(q) => setSearchQuery(q)}
           user={currentUser}
@@ -310,11 +316,11 @@ export const App: React.FC = () => {
           onToggleMobileMenu={() => setMobileMenuOpen(!mobileMenuOpen)}
         />
 
-        <main className="flex-1 overflow-y-auto p-3.5 sm:p-6 lg:p-7 pb-24 lg:pb-8">
+        <main className="flex-1 overflow-y-auto p-3.5 sm:p-6 lg:p-7 pb-24 lg:pb-10">
           <div className="max-w-7xl mx-auto">
             {loading && meetings.length === 0 ? (
-              <div className="py-24 text-center text-slate-500 text-sm font-semibold animate-pulse">
-                Loading your workspace...
+              <div className="py-24 text-center text-[#57534E] text-base font-hand animate-pulse">
+                Opening your Coastal Journal workspace...
               </div>
             ) : (
               <>
@@ -356,8 +362,8 @@ export const App: React.FC = () => {
                   />
                 )}
 
-                {currentTab === 'details' && (
-                  selectedMeeting ? (
+                {currentTab === 'details' &&
+                  (selectedMeeting ? (
                     <MeetingDetailsPage
                       meeting={selectedMeeting}
                       initialSegmentId={highlightedSegmentId}
@@ -371,8 +377,7 @@ export const App: React.FC = () => {
                       onSelectMeeting={(m) => handleSelectMeeting(m)}
                       onDeleteMeeting={handleDeleteMeeting}
                     />
-                  )
-                )}
+                  ))}
 
                 {currentTab === 'history' && (
                   <HistoryPage
@@ -384,105 +389,114 @@ export const App: React.FC = () => {
 
                 {currentTab === 'action-items' && (
                   <div className="space-y-6">
-                    <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="p-6 vx-sketch-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div>
-                        <h1 className="text-xl font-extrabold text-slate-900 flex items-center space-x-2.5">
-                          <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                        <h1 className="text-2xl font-display font-black text-[#232220] flex items-center space-x-2.5">
+                          <div className="w-9 h-9 rounded-xl bg-[#E5DEC9] border-[1.5px] border-[#232220] text-[#232220] flex items-center justify-center">
                             <CheckSquare className="w-4 h-4" />
                           </div>
                           <span>Workspace Action Items</span>
                         </h1>
-                        <p className="text-xs text-slate-500 mt-1">
-                          All action items automatically extracted across your meetings with owners and verifiable transcript evidence.
+                        <p className="text-xs text-[#57534E] mt-1">
+                          All Jira-ready deliverables extracted across your meetings with owners and verifiable transcript evidence.
                         </p>
                       </div>
-                      <span className="px-3.5 py-1.5 rounded-xl bg-violet-50 text-violet-700 border border-violet-200 text-xs font-bold self-start sm:self-center">
+                      <span className="vx-tape-tag self-start sm:self-center">
                         {globalActionItems.length} Total Tasks
                       </span>
                     </div>
 
                     {loadingGlobalActions ? (
-                      <div className="p-12 text-center text-xs text-slate-500 font-semibold animate-pulse">
-                        Loading action items across all meetings...
+                      <div className="p-12 text-center text-sm font-hand text-[#57534E] animate-pulse">
+                        Gathering action items across all meetings...
                       </div>
                     ) : globalActionItems.length === 0 ? (
-                      <div className="p-14 text-center rounded-3xl bg-white border border-dashed border-violet-200 space-y-2">
-                        <CheckSquare className="w-8 h-8 text-violet-400 mx-auto" />
-                        <p className="text-sm font-bold text-slate-800">
-                          No Action Items Extracted Yet
+                      <div className="p-12 text-center vx-sketch-card space-y-3">
+                        <EmptyBeachChairIllustration className="w-44 h-36" />
+                        <p className="text-lg font-hand font-bold text-[#232220]">
+                          No Action Items Extracted Yet 🌊
                         </p>
-                        <p className="text-xs text-slate-500 max-w-md mx-auto">
+                        <p className="text-xs text-[#57534E] max-w-md mx-auto">
                           When action items or tasks with deadlines are discussed during a meeting, Vinxa AI automatically lists them here.
                         </p>
                       </div>
                     ) : (
-                      <div className="space-y-3">
+                      <div className="space-y-3.5">
                         {globalActionItems.map(({ meeting, item }, idx) => {
                           const isDone = (item.status || '').toUpperCase() === 'DONE';
-                          const jira = parseJiraTaskDetails(item.task || item.title || 'Action Item', idx);
+                          const jira = parseJiraTaskDetails(
+                            item.task || item.title || 'Action Item',
+                            idx
+                          );
                           return (
                             <div
                               key={item.id}
-                              className={`p-4 sm:p-5 rounded-2xl bg-white border transition flex flex-col sm:flex-row sm:items-start justify-between gap-4 shadow-2xs ${
-                                isDone
-                                  ? 'border-slate-200/60 opacity-65'
-                                  : 'border-slate-200/90 hover:border-violet-300'
+                              className={`p-4 sm:p-5 vx-sketch-card transition flex flex-col sm:flex-row sm:items-start justify-between gap-4 ${
+                                isDone ? 'opacity-70 bg-[#E5DEC9]/55' : ''
                               }`}
                             >
                               <div className="flex items-start space-x-3.5 flex-1 min-w-0">
                                 <button
                                   type="button"
                                   onClick={() => handleToggleGlobalAction(meeting.id, item.id)}
-                                  className={`mt-0.5 p-1 rounded-lg hover:bg-violet-50 transition cursor-pointer ${
-                                    isDone ? 'text-emerald-600' : 'text-slate-400 hover:text-violet-600'
+                                  className={`mt-0.5 p-1 rounded-lg hover:bg-[#E5DEC9] transition cursor-pointer ${
+                                    isDone ? 'text-[#3B7A9E]' : 'text-[#232220]'
                                   }`}
                                 >
                                   {isDone ? (
-                                    <CheckSquare className="w-4 h-4" />
+                                    <CheckSquare className="w-5 h-5" />
                                   ) : (
-                                    <Square className="w-4 h-4" />
+                                    <Square className="w-5 h-5" />
                                   )}
                                 </button>
                                 <div className="flex-1 min-w-0 space-y-1.5">
                                   <div className="flex flex-wrap items-center gap-2">
-                                    <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200 font-mono text-[11px] font-bold">
-                                      <span>☑</span>
-                                      <span>{jira.ticketKey}</span>
-                                    </span>
-                                    <span className="px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 border border-violet-200 text-[10px] font-extrabold uppercase tracking-wider">
-                                      {jira.issueType}
+                                    <span className="vx-tape-tag font-mono">
+                                      ☑ {jira.ticketKey} [{jira.issueType}]
                                     </span>
                                     <span
-                                      className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider border ${
+                                      className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border border-[#232220] ${
                                         isDone
-                                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                          : 'bg-slate-100 text-slate-700 border-slate-200'
+                                          ? 'bg-[#88C9B9] text-[#232220]'
+                                          : 'bg-[#FAF7F2] text-[#232220]'
                                       }`}
                                     >
                                       {isDone ? 'DONE' : 'TO DO'}
                                     </span>
-                                    <span className="font-semibold text-xs text-violet-700">
+                                    <span className="font-bold text-xs text-[#3B7A9E]">
                                       {meeting.title}
                                     </span>
                                   </div>
                                   <p
                                     className={`text-sm sm:text-base font-extrabold ${
-                                      isDone ? 'line-through text-slate-400' : 'text-slate-900'
+                                      isDone ? 'line-through text-[#57534E]' : 'text-[#232220]'
                                     }`}
                                   >
                                     {jira.summary}
                                   </p>
-                                  <p className="text-xs text-slate-600 leading-relaxed">
-                                    <strong className="text-slate-800">Deliverable: </strong>
+                                  <p className="text-xs text-[#57534E] leading-relaxed">
+                                    <strong className="text-[#232220]">Deliverable: </strong>
                                     {jira.acceptanceCriteria}
                                   </p>
-                                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 pt-0.5">
+                                  <div className="flex flex-wrap items-center gap-3 text-xs text-[#57534E] pt-0.5">
                                     <span>
-                                      Assignee: <strong className="text-slate-800">{item.assignee || 'Unassigned'}</strong>
+                                      Assignee:{' '}
+                                      <strong className="text-[#232220]">
+                                        {item.assignee || 'Unassigned'}
+                                      </strong>
                                     </span>
                                     <span>·</span>
                                     <span>
-                                      Priority: <strong className="text-slate-800">{item.priority || 'MEDIUM'}</strong>
+                                      Priority:{' '}
+                                      <strong
+                                        className={
+                                          (item.priority || '').toUpperCase() === 'HIGH'
+                                            ? 'text-[#E2725B]'
+                                            : 'text-[#232220]'
+                                        }
+                                      >
+                                        {item.priority || 'MEDIUM'}
+                                      </strong>
                                     </span>
                                     {item.deadline && (
                                       <>
@@ -492,29 +506,27 @@ export const App: React.FC = () => {
                                     )}
                                   </div>
                                   {pushedGlobalMap[item.id]?.success && (
-                                    <p className="mt-2 text-xs text-emerald-700 font-bold flex items-center space-x-1.5">
-                                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                                    <p className="mt-2 text-xs text-[#3B7A9E] font-extrabold flex items-center space-x-1.5">
+                                      <Check className="w-3.5 h-3.5 shrink-0" />
                                       <span>Task synced to connected project board</span>
                                     </p>
                                   )}
                                 </div>
                               </div>
 
-                              <div className="flex flex-wrap items-center gap-2 self-stretch sm:self-center justify-end shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                              <div className="flex flex-wrap items-center gap-2 self-stretch sm:self-center justify-end shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-dashed border-[#232220]/20">
                                 <button
                                   type="button"
-                                  onClick={() => handlePushGlobalActionWebhook(meeting.id, item.id)}
+                                  onClick={() =>
+                                    handlePushGlobalActionWebhook(meeting.id, item.id)
+                                  }
                                   disabled={pushingGlobalId === item.id}
-                                  className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center space-x-1.5 border transition cursor-pointer ${
-                                    pushedGlobalMap[item.id]?.success
-                                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                      : 'bg-violet-50 hover:bg-violet-100 text-violet-700 border-violet-200'
-                                  }`}
+                                  className="vx-torn-btn vx-torn-sea text-sm py-1.5 px-3"
                                 >
                                   {pushedGlobalMap[item.id]?.success ? (
                                     <>
-                                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                                      <span>Synced to Project Board</span>
+                                      <Check className="w-3.5 h-3.5" />
+                                      <span>Synced to Board</span>
                                     </>
                                   ) : (
                                     <>
@@ -531,7 +543,7 @@ export const App: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => handleSelectMeeting(meeting)}
-                                  className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center space-x-1 cursor-pointer"
+                                  className="vx-ink-btn text-sm py-1.5 px-3"
                                 >
                                   <span>Open Meeting</span>
                                   <ArrowUpRight className="w-3.5 h-3.5" />

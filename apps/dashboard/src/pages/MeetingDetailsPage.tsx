@@ -22,7 +22,8 @@ import {
   RefreshCw,
   Languages,
   Globe,
-  Link2
+  Link2,
+  Users
 } from 'lucide-react';
 import { TRANSLATION_LANGUAGES } from './LiveMeetingPage';
 
@@ -178,12 +179,16 @@ export const MeetingDetailsPage: React.FC<MeetingDetailsPageProps> = ({
   }, [targetTranslation, transcript]);
 
   const handleEvidenceClick = (segmentId: string) => {
-    setActiveTab('transcript');
     setHighlightedSegmentId(segmentId);
-    setTimeout(() => {
-      const element = document.getElementById(segmentId);
-      element?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 100);
+    const el = document.getElementById(segmentId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      setActiveTab('transcript');
+      setTimeout(() => {
+        document.getElementById(segmentId)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 120);
+    }
   };
 
   const handleToggleStatus = async (actionId: string) => {
@@ -214,7 +219,6 @@ export const MeetingDetailsPage: React.FC<MeetingDetailsPageProps> = ({
     setReanalyzing(true);
     try {
       await api.reanalyzeMeeting(meeting.id);
-      // Poll until analysis finishes (status transitions to ANALYSIS_COMPLETED or ERROR)
       for (let attempt = 0; attempt < 20; attempt++) {
         await new Promise((r) => setTimeout(r, 1200));
         try {
@@ -294,55 +298,124 @@ export const MeetingDetailsPage: React.FC<MeetingDetailsPageProps> = ({
     URL.revokeObjectURL(url);
   };
 
-  return (
-    <div className="space-y-6">
-      {/* Top Action Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <button
-          type="button"
-          onClick={onBack}
-          className="flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-violet-700 transition self-start cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Overview</span>
-        </button>
+  const isPendingPipeline =
+    reanalyzing ||
+    meeting.status === 'ANALYSIS_PENDING' ||
+    meeting.status === 'FINALIZING' ||
+    meeting.status === 'STOPPING';
 
-        <div className="flex flex-wrap items-center gap-2">
+  return (
+    <div className="space-y-5">
+      {/* =====================================================================
+          HEADER BAR (matches approved Screen 6 & 05_session_detail)
+          ===================================================================== */}
+      <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+        <div className="flex items-start space-x-3.5 min-w-0">
           <button
             type="button"
-            onClick={handleOpenShareModal}
-            className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-xs font-bold text-white shadow-sm shadow-violet-500/20 flex items-center space-x-1.5 transition cursor-pointer"
+            onClick={onBack}
+            title="Back to Overview"
+            className="w-10 h-10 rounded-full bg-[#FAF7F2] hover:bg-[#E5DEC9] border-[1.5px] border-[#232220] shadow-[2px_2px_0px_rgba(35,34,32,0.16)] flex items-center justify-center shrink-0 mt-0.5 cursor-pointer transition"
           >
-            <Link2 className="w-3.5 h-3.5" />
-            <span>{publicShared ? 'Public Link Active' : 'Share Public Link'}</span>
+            <ArrowLeft className="w-4 h-4 text-[#232220]" />
           </button>
 
+          <div className="min-w-0 space-y-2 flex-1">
+            {isEditingTitle ? (
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  if (draftTitle.trim() && onRename) {
+                    await onRename(meeting.id, draftTitle.trim());
+                  }
+                  setIsEditingTitle(false);
+                }}
+                className="flex flex-col xs:flex-row items-stretch xs:items-center gap-2"
+              >
+                <input
+                  type="text"
+                  value={draftTitle}
+                  onChange={(e) => setDraftTitle(e.target.value)}
+                  autoFocus
+                  className="flex-1 vx-sketch-input px-3.5 py-2 text-base sm:text-lg font-display font-bold"
+                />
+                <button
+                  type="submit"
+                  className="vx-torn-btn vx-torn-sea py-1.5 px-4 text-sm"
+                >
+                  <Check className="w-4 h-4" />
+                  <span>Save</span>
+                </button>
+              </form>
+            ) : (
+              <div className="flex items-center flex-wrap gap-2">
+                <h1 className="text-xl sm:text-2xl lg:text-[28px] font-display font-black text-[#232220] tracking-tight break-words leading-tight">
+                  {meeting.title}
+                </h1>
+                {onRename && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDraftTitle(meeting.title);
+                      setIsEditingTitle(true);
+                    }}
+                    title="Rename meeting"
+                    className="p-1.5 rounded-lg bg-[#FAF7F2] hover:bg-[#E5DEC9] border border-[#232220] text-[#232220] transition cursor-pointer"
+                  >
+                    <Edit3 className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534E] font-semibold">
+              <PlatformIcon platform={meeting.platform} className="w-6 h-6" />
+              <PlatformBadge platform={meeting.platform} />
+              <StatusBadge status={meeting.status} />
+              <span>·</span>
+              <span>{new Date(meeting.createdAt).toLocaleString()}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Action Cluster */}
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={handleReanalyze}
             disabled={reanalyzing}
-            className="px-3.5 py-2 rounded-xl bg-violet-100 hover:bg-violet-200/80 text-xs font-bold text-violet-700 border border-violet-200 flex items-center space-x-1.5 transition cursor-pointer"
+            className="px-3.5 py-1.5 rounded-full bg-[#88C9B9] hover:brightness-105 border-[1.5px] border-[#232220] shadow-[2px_2px_0px_rgba(35,34,32,0.16)] text-xs font-extrabold text-[#232220] flex items-center space-x-1.5 transition cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${reanalyzing ? 'animate-spin' : ''}`} />
-            <span>{reanalyzing ? 'Refreshing Summary...' : 'Refresh Summary'}</span>
+            <span>{reanalyzing ? 'Regenerating...' : 'Regenerate'}</span>
           </button>
 
           <button
             type="button"
             onClick={() => handleExport('md')}
-            className="px-3.5 py-2 rounded-xl bg-white hover:bg-violet-50 text-xs font-semibold text-slate-700 border border-slate-200 flex items-center space-x-1.5 transition cursor-pointer"
+            className="vx-ink-btn text-sm py-1.5 px-3"
           >
-            <Download className="w-3.5 h-3.5 text-violet-600" />
-            <span>Download Notes</span>
+            <Download className="w-3.5 h-3.5" />
+            <span>Export .md</span>
           </button>
 
           <button
             type="button"
             onClick={() => handleExport('json')}
-            className="px-3.5 py-2 rounded-xl bg-white hover:bg-violet-50 text-xs font-semibold text-slate-700 border border-slate-200 flex items-center space-x-1.5 transition cursor-pointer"
+            className="vx-ink-btn text-sm py-1.5 px-3"
+            title="Download full JSON report"
           >
-            <Share2 className="w-3.5 h-3.5 text-violet-600" />
-            <span>Download Report Data</span>
+            <Share2 className="w-3.5 h-3.5" />
+            <span>JSON</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleOpenShareModal}
+            className="vx-ink-btn text-sm py-1.5 px-3"
+          >
+            <Link2 className="w-3.5 h-3.5 text-[#3B7A9E]" />
+            <span>{publicShared ? 'Public Link On' : 'Share Public Link'}</span>
           </button>
 
           <button
@@ -352,143 +425,166 @@ export const MeetingDetailsPage: React.FC<MeetingDetailsPageProps> = ({
                 onDelete(meeting.id);
               }
             }}
-            className="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-xs font-semibold text-red-600 border border-red-200 flex items-center space-x-1.5 transition cursor-pointer"
+            title="Delete session"
+            className="p-2 rounded-xl bg-[#FAF7F2] hover:bg-[#E2725B]/20 border-[1.5px] border-[#232220] text-[#E2725B] transition cursor-pointer"
           >
-            <Trash2 className="w-3.5 h-3.5" />
-            <span>Delete</span>
+            <Trash2 className="w-4 h-4" />
           </button>
         </div>
       </div>
 
-      {/* Title & Metadata Header */}
-      <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-2xs space-y-3">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <PlatformIcon platform={meeting.platform} className="w-7 h-7" />
-          <PlatformBadge platform={meeting.platform} />
-          <StatusBadge status={meeting.status} />
-          <span className="text-xs text-slate-400 font-mono">
-            Created {new Date(meeting.createdAt).toLocaleString()}
-          </span>
-        </div>
-
-        {isEditingTitle ? (
-          <form
-            onSubmit={async (e) => {
-              e.preventDefault();
-              if (draftTitle.trim() && onRename) {
-                await onRename(meeting.id, draftTitle.trim());
-              }
-              setIsEditingTitle(false);
-            }}
-            className="flex flex-col xs:flex-row items-stretch xs:items-center gap-2"
-          >
-            <input
-              type="text"
-              value={draftTitle}
-              onChange={(e) => setDraftTitle(e.target.value)}
-              autoFocus
-              className="flex-1 bg-[#fbfaff] border border-violet-400 rounded-xl px-3.5 py-2 text-base sm:text-lg font-extrabold text-slate-900 focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="px-4 py-2 rounded-xl bg-violet-600 text-white font-bold text-xs flex items-center justify-center space-x-1 cursor-pointer"
-            >
-              <Check className="w-4 h-4" />
-              <span>Save</span>
-            </button>
-          </form>
-        ) : (
-          <div className="flex items-start sm:items-center justify-between gap-3">
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight break-words">
-              {meeting.title}
-            </h1>
-            {onRename && (
-              <button
-                type="button"
-                onClick={() => {
-                  setDraftTitle(meeting.title);
-                  setIsEditingTitle(true);
-                }}
-                title="Rename meeting"
-                className="px-3 py-1.5 rounded-xl bg-[#f4f3f9] hover:bg-violet-100 text-slate-600 hover:text-violet-700 border border-slate-200 text-xs font-semibold flex items-center space-x-1 transition shrink-0 cursor-pointer"
-              >
-                <Edit3 className="w-3.5 h-3.5" />
-                <span>Rename</span>
-              </button>
-            )}
+      {/* =====================================================================
+          PROCESSING PIPELINE CARD (inspired by 06_transcribing_audio_modal)
+          ===================================================================== */}
+      {isPendingPipeline && (
+        <div className="p-5 vx-sketch-card space-y-3">
+          <div className="flex items-center justify-between pb-2.5 border-b border-dashed border-[#232220]/20">
+            <div className="flex items-center space-x-2.5">
+              <Sparkles className="w-5 h-5 text-[#88C9B9] animate-spin" />
+              <div>
+                <h3 className="font-display font-black text-base text-[#232220]">
+                  Synthesizing Meeting Intelligence
+                </h3>
+                <p className="text-xs text-[#57534E]">
+                  Running Gemini post-meeting analysis &amp; Jira task extraction...
+                </p>
+              </div>
+            </div>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#88C9B9] border border-[#232220] text-[11px] font-extrabold text-[#232220]">
+              Running
+            </span>
           </div>
-        )}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-bold">
+            <div className="p-2.5 rounded-xl bg-[#E5DEC9]/65 border border-[#232220]/40 flex items-center space-x-2">
+              <Check className="w-4 h-4 text-[#3B7A9E] shrink-0" />
+              <span>1. Finalize Deepgram Stream</span>
+            </div>
+            <div className="p-2.5 rounded-xl bg-[#E5DEC9]/65 border border-[#232220]/40 flex items-center space-x-2">
+              <Users className="w-4 h-4 text-[#3B7A9E] shrink-0" />
+              <span>2. Attribute Meeting Speakers</span>
+            </div>
+            <div className="p-2.5 rounded-xl bg-[#88C9B9]/40 border border-[#232220] flex items-center space-x-2">
+              <Sparkles className="w-4 h-4 text-[#232220] animate-pulse shrink-0" />
+              <span>3. Build Summary &amp; Jira Tasks</span>
+            </div>
+          </div>
+        </div>
+      )}
 
-        {meeting.meetingUrl && (
-          <p className="text-xs text-slate-400 truncate">Meeting Link: {meeting.meetingUrl}</p>
-        )}
+      {/* =====================================================================
+          4 SEGMENTED SKETCHBOOK TABS (matches approved Screen 6)
+          ===================================================================== */}
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 pb-2 border-b-[1.5px] border-[#232220]/25">
+        {[
+          { id: 'summary', label: 'AI Summary', icon: FileText },
+          { id: 'actionItems', label: `Action Items (${actionItems.length})`, icon: CheckSquare },
+          { id: 'transcript', label: `Transcript (${transcript.length})`, icon: ListOrdered },
+          { id: 'copilot', label: 'Ask AI', icon: Sparkles }
+        ].map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id as any)}
+              className={`flex items-center justify-center sm:justify-start space-x-2 px-4 py-2 rounded-xl text-sm font-hand transition cursor-pointer border-[1.5px] ${
+                isActive
+                  ? 'bg-[#FAF7F2] text-[#232220] border-[#232220] font-bold shadow-[2px_2.5px_0px_rgba(35,34,32,0.18)]'
+                  : 'bg-[#E5DEC9]/75 text-[#57534E] hover:text-[#232220] border-transparent hover:border-[#232220]/40'
+              }`}
+            >
+              <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#E2725B]' : ''}`} />
+              <span className="truncate">{tab.label}</span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Section Navigation Tabs */}
-      <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
-        <button
-          type="button"
-          onClick={() => setActiveTab('summary')}
-          className={`flex items-center justify-center sm:justify-start space-x-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-            activeTab === 'summary'
-              ? 'bg-violet-600 text-white shadow-sm shadow-violet-500/20'
-              : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200/80'
-          }`}
-        >
-          <FileText className="w-4 h-4 shrink-0" />
-          <span className="truncate">Summary & Decisions</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab('actionItems')}
-          className={`flex items-center justify-center sm:justify-start space-x-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-            activeTab === 'actionItems'
-              ? 'bg-violet-600 text-white shadow-sm shadow-violet-500/20'
-              : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200/80'
-          }`}
-        >
-          <CheckSquare className="w-4 h-4 shrink-0" />
-          <span className="truncate">Action Items ({actionItems.length})</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab('transcript')}
-          className={`flex items-center justify-center sm:justify-start space-x-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-            activeTab === 'transcript'
-              ? 'bg-violet-600 text-white shadow-sm shadow-violet-500/20'
-              : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200/80'
-          }`}
-        >
-          <ListOrdered className="w-4 h-4 shrink-0" />
-          <span className="truncate">Full Transcript ({transcript.length})</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab('copilot')}
-          className={`flex items-center justify-center sm:justify-start space-x-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-            activeTab === 'copilot'
-              ? 'bg-violet-600 text-white shadow-sm shadow-violet-500/20'
-              : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200/80'
-          }`}
-        >
-          <Sparkles className="w-4 h-4 shrink-0" />
-          <span className="truncate">Ask AI</span>
-        </button>
-      </div>
-
-      {/* Tab Content Panels */}
+      {/* =====================================================================
+          TAB CONTENT PANELS
+          ===================================================================== */}
       <div>
         {loading ? (
-          <div className="py-12 text-center text-slate-500 text-xs font-semibold animate-pulse">
-            Loading your meeting summary and transcript...
+          <div className="py-12 text-center text-[#57534E] text-base font-hand animate-pulse">
+            Opening your meeting journal and transcript...
           </div>
         ) : (
           <>
             {activeTab === 'summary' && (
-              <SummaryView summary={summary} onEvidenceClick={handleEvidenceClick} />
+              <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+                {/* Left 7 Columns: Executive Summary + Jira Action Items (matches Screen 6) */}
+                <div className="xl:col-span-7 space-y-5">
+                  <SummaryView summary={summary} onEvidenceClick={handleEvidenceClick} />
+                  <ActionItemsView
+                    meetingId={meeting.id}
+                    actionItems={actionItems}
+                    onToggleStatus={handleToggleStatus}
+                    onEvidenceClick={handleEvidenceClick}
+                  />
+                </div>
+
+                {/* Right 5 Columns: Side-by-Side Diarized & Bilingual Transcript */}
+                <div className="xl:col-span-5 p-5 vx-sketch-card space-y-4 xl:sticky xl:top-20">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-dashed border-[#232220]/25">
+                    <h3 className="font-display font-black text-base text-[#232220]">
+                      Diarized &amp; Bilingual Transcript
+                    </h3>
+                    <div className="flex items-center gap-1.5">
+                      <select
+                        value={targetTranslation}
+                        onChange={(e) => setTargetTranslation(e.target.value)}
+                        className="vx-sketch-input px-2.5 py-1 text-[11px] font-bold max-w-[155px]"
+                      >
+                        {TRANSLATION_LANGUAGES.map((l) => (
+                          <option key={l.code} value={l.code}>
+                            {l.label}
+                          </option>
+                        ))}
+                      </select>
+                      {transcript.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={handleCopyTranscript}
+                          className="vx-ink-btn text-xs py-1 px-2.5"
+                        >
+                          {copiedTranscript ? (
+                            <Check className="w-3.5 h-3.5 text-[#3B7A9E]" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" />
+                          )}
+                          <span>{copiedTranscript ? 'Copied' : 'Copy'}</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {translating && (
+                    <div className="text-xs font-bold text-[#3B7A9E] animate-pulse">
+                      Translating transcript...
+                    </div>
+                  )}
+
+                  {transcript.length === 0 ? (
+                    <p className="text-center text-[#57534E] text-xs py-8">
+                      No transcript segments recorded for this meeting.
+                    </p>
+                  ) : (
+                    <div className="max-h-[680px] overflow-y-auto pr-1">
+                      <TranscriptFeed
+                        segments={transcript}
+                        translations={targetTranslation !== 'ORIGINAL' ? translations : {}}
+                        targetLanguageLabel={
+                          targetTranslation !== 'ORIGINAL' ? targetTranslation : undefined
+                        }
+                        highlightedId={highlightedSegmentId}
+                        onSelectSegment={(id) => setHighlightedSegmentId(id)}
+                        onRenameSpeaker={handleRenameSpeaker}
+                      />
+                    </div>
+                  )}
+                </div>
+              </div>
             )}
 
             {activeTab === 'actionItems' && (
@@ -501,15 +597,15 @@ export const MeetingDetailsPage: React.FC<MeetingDetailsPageProps> = ({
             )}
 
             {activeTab === 'transcript' && (
-              <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-2xs space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+              <div className="p-6 vx-sketch-card space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-dashed border-[#232220]/25">
                   <div className="flex items-center space-x-2">
-                    <Languages className="w-4 h-4 text-violet-600" />
-                    <span className="text-xs text-slate-700 font-bold">Bilingual View:</span>
+                    <Languages className="w-4 h-4 text-[#3B7A9E]" />
+                    <span className="text-xs text-[#232220] font-extrabold">Bilingual View:</span>
                     <select
                       value={targetTranslation}
                       onChange={(e) => setTargetTranslation(e.target.value)}
-                      className="bg-[#f4f3f9] border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-violet-400"
+                      className="vx-sketch-input px-3 py-1.5 text-xs font-bold"
                     >
                       {TRANSLATION_LANGUAGES.map((l) => (
                         <option key={l.code} value={l.code}>
@@ -518,7 +614,7 @@ export const MeetingDetailsPage: React.FC<MeetingDetailsPageProps> = ({
                       ))}
                     </select>
                     {translating && (
-                      <span className="text-xs text-violet-600 font-bold animate-pulse">
+                      <span className="text-xs text-[#3B7A9E] font-bold animate-pulse">
                         Translating...
                       </span>
                     )}
@@ -528,12 +624,12 @@ export const MeetingDetailsPage: React.FC<MeetingDetailsPageProps> = ({
                     <button
                       type="button"
                       onClick={handleCopyTranscript}
-                      className="px-3.5 py-1.5 rounded-xl bg-[#f4f3f9] hover:bg-violet-50 text-xs font-semibold text-slate-700 border border-slate-200 flex items-center space-x-1.5 self-start cursor-pointer"
+                      className="vx-ink-btn text-sm py-1 px-3 self-start"
                     >
                       {copiedTranscript ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-emerald-600" />
-                          <span className="text-emerald-700">Copied All!</span>
+                          <Check className="w-3.5 h-3.5 text-[#3B7A9E]" />
+                          <span>Copied All!</span>
                         </>
                       ) : (
                         <>
@@ -546,7 +642,7 @@ export const MeetingDetailsPage: React.FC<MeetingDetailsPageProps> = ({
                 </div>
 
                 {transcript.length === 0 ? (
-                  <p className="text-center text-slate-400 text-xs py-8">
+                  <p className="text-center text-[#57534E] text-xs py-8">
                     No transcript segments recorded for this meeting.
                   </p>
                 ) : (
@@ -577,51 +673,53 @@ export const MeetingDetailsPage: React.FC<MeetingDetailsPageProps> = ({
         )}
       </div>
 
-      {/* Share Public Link Modal */}
+      {/* =====================================================================
+          SHARE PUBLIC LINK MODAL
+          ===================================================================== */}
       {showShareModal && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 w-full max-w-lg space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="fixed inset-0 bg-[#232220]/45 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="vx-sketch-card p-6 w-full max-w-lg space-y-4">
+            <div className="flex items-center justify-between border-b border-dashed border-[#232220]/25 pb-3">
               <div className="flex items-center space-x-2.5">
-                <div className="w-8 h-8 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-[#88C9B9] border-[1.5px] border-[#232220] text-[#232220] flex items-center justify-center">
                   <Globe className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-slate-900 text-base">
+                  <h3 className="font-display font-black text-[#232220] text-base">
                     Share Meeting Analysis Link
                   </h3>
-                  <p className="text-[11px] text-slate-500">
-                    Anyone with this public URL can view the executive summary, decisions, action items, and transcript.
+                  <p className="text-[11px] text-[#57534E]">
+                    Anyone with this public URL can read the summary, decisions, action items, and transcript.
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowShareModal(false)}
-                className="text-slate-400 hover:text-slate-700 text-xs p-1 cursor-pointer"
+                className="text-[#57534E] hover:text-[#232220] text-xs font-bold px-2 py-0.5 rounded border border-[#232220] cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
             {sharingLoading ? (
-              <div className="py-8 text-center text-xs font-bold text-violet-600 animate-pulse">
+              <div className="py-8 text-center text-sm font-hand text-[#3B7A9E] animate-pulse">
                 Generating secure public share link...
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#fbfaff] border border-violet-200/80">
+                <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#E5DEC9]/70 border-[1.5px] border-[#232220]">
                   <div className="flex items-center space-x-2.5">
                     <span
-                      className={`w-2.5 h-2.5 rounded-full ${
-                        publicShared ? 'bg-emerald-500' : 'bg-slate-400'
+                      className={`w-2.5 h-2.5 rounded-full border border-[#232220] ${
+                        publicShared ? 'bg-[#88C9B9]' : 'bg-[#57534E]'
                       }`}
                     />
                     <div>
-                      <p className="text-xs font-bold text-slate-900">
+                      <p className="text-xs font-extrabold text-[#232220]">
                         {publicShared ? 'Public Link is Active' : 'Public Link is Disabled'}
                       </p>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-[11px] text-[#57534E]">
                         {publicShared
                           ? 'Viewers do not need a Vinxa account to view this report.'
                           : 'Only you can access this meeting right now.'}
@@ -632,7 +730,7 @@ export const MeetingDetailsPage: React.FC<MeetingDetailsPageProps> = ({
                     <button
                       type="button"
                       onClick={handleDisableShare}
-                      className="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold transition cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-[#E2725B] text-[#FAF7F2] border border-[#232220] text-xs font-bold cursor-pointer"
                     >
                       Disable Link
                     </button>
@@ -640,7 +738,7 @@ export const MeetingDetailsPage: React.FC<MeetingDetailsPageProps> = ({
                     <button
                       type="button"
                       onClick={handleOpenShareModal}
-                      className="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-[#88C9B9] text-[#232220] border border-[#232220] text-xs font-bold cursor-pointer"
                     >
                       Enable Link
                     </button>
@@ -649,7 +747,7 @@ export const MeetingDetailsPage: React.FC<MeetingDetailsPageProps> = ({
 
                 {publicShared && shareToken && (
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-slate-700 block">
+                    <label className="text-xs font-hand font-bold text-[#232220] block">
                       Public Shareable Link
                     </label>
                     <div className="flex flex-col xs:flex-row items-stretch xs:items-center gap-2">
@@ -657,12 +755,12 @@ export const MeetingDetailsPage: React.FC<MeetingDetailsPageProps> = ({
                         type="text"
                         readOnly
                         value={getPublicShareUrl(shareToken)}
-                        className="flex-1 bg-[#f4f3f9] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:outline-none min-w-0"
+                        className="flex-1 vx-sketch-input px-3.5 py-2.5 text-xs font-semibold min-w-0"
                       />
                       <button
                         type="button"
                         onClick={handleCopyShareUrl}
-                        className="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold flex items-center justify-center space-x-1.5 shrink-0 cursor-pointer"
+                        className="vx-torn-btn vx-torn-sea py-2 px-4 text-sm shrink-0"
                       >
                         {copiedShareLink ? (
                           <>
@@ -680,15 +778,15 @@ export const MeetingDetailsPage: React.FC<MeetingDetailsPageProps> = ({
                   </div>
                 )}
 
-                <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                <div className="flex items-center justify-between pt-2 border-t border-dashed border-[#232220]/20">
                   {publicShared && shareToken ? (
                     <a
                       href={getPublicShareUrl(shareToken)}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-xs font-bold text-violet-600 hover:text-violet-800 flex items-center space-x-1"
+                      className="text-xs font-extrabold text-[#3B7A9E] hover:underline"
                     >
-                      <span>Preview Public Page in New Tab →</span>
+                      Preview Public Page in New Tab →
                     </a>
                   ) : (
                     <span />
@@ -696,7 +794,7 @@ export const MeetingDetailsPage: React.FC<MeetingDetailsPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowShareModal(false)}
-                    className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
+                    className="vx-ink-btn py-1.5 px-4"
                   >
                     Done
                   </button>

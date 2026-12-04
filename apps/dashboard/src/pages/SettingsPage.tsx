@@ -3,18 +3,20 @@ import { AuthUser, Meeting, VinxaSettings, WebhookDispatchResult } from '../type
 import { api, API_BASE } from '../services/api';
 import { SPOKEN_LANGUAGES, TRANSLATION_LANGUAGES } from './LiveMeetingPage';
 import {
-  Shield,
   CheckCircle2,
   Mic,
   Square,
-  Globe,
   Download,
   Trash2,
   User,
-  Webhook,
   Send,
-  AlertCircle
+  AlertCircle,
+  Anchor,
+  Star,
+  Waves,
+  Palmtree
 } from 'lucide-react';
+import { ConsentVerifiedStamp } from '../components/ui/CoastalArtwork';
 
 interface SettingsPageProps {
   user?: AuthUser | null;
@@ -184,359 +186,377 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   };
 
   return (
-    <div className="max-w-3xl space-y-6">
-      <div>
-        <h1 className="text-xl font-extrabold text-slate-900 flex items-center space-x-2.5">
-          <div className="w-8 h-8 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center">
-            <Shield className="w-4 h-4" />
-          </div>
-          <span>Settings, Multi-Language & Privacy</span>
-        </h1>
-        <p className="text-xs text-slate-500 mt-1">
-          Configure your default transcription languages, audio hardware, and data retention policies.
-        </p>
-      </div>
-
-      {/* Account Info Card */}
-      {user && (
-        <div className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200/80 shadow-2xs flex flex-col xs:flex-row xs:items-center justify-between gap-3">
-          <div className="flex items-center space-x-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-violet-100 border border-violet-200 flex items-center justify-center text-violet-700 shrink-0">
-              <User className="w-5 h-5" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-sm font-bold text-slate-900 truncate">{user.email}</p>
-              <p className="text-xs text-slate-500">Personal & Team Workspace Account</p>
-            </div>
-          </div>
-          <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold self-start xs:self-center shrink-0">
-            Account Active
-          </span>
-        </div>
-      )}
-
-      {/* Multi-Language Defaults */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200/80 shadow-2xs space-y-4">
-        <div className="flex items-center space-x-2">
-          <Globe className="w-4 h-4 text-violet-600" />
-          <h2 className="text-xs font-extrabold text-slate-800 uppercase tracking-wider">
-            Default Multi-Language Preferences
-          </h2>
+    <div className="space-y-6">
+      {/* Top Underlined Header + Save Torn-Paper CTA (matches approved Screen 8) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-display font-black text-[#232220] inline-block border-b-[3px] border-[#E2725B] pb-1">
+            Settings, Multi-Language &amp; Privacy
+          </h1>
+          <p className="text-xs text-[#57534E] mt-2 font-semibold">
+            Configure your Vinxa Live cloud transcription, audio diagnostics, and project board webhooks.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700 block">
-              Default Spoken Audio Language
-            </label>
-            <select
-              value={settings.defaultSpokenLanguage}
-              onChange={(e) =>
-                setSettings({ ...settings, defaultSpokenLanguage: e.target.value })
-              }
-              className="w-full bg-[#fbfaff] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-violet-500"
-            >
-              {SPOKEN_LANGUAGES.map((l) => (
-                <option key={l.code} value={l.code}>
-                  {l.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700 block">
-              Default Live Bilingual Translation
-            </label>
-            <select
-              value={settings.defaultTranslationLanguage}
-              onChange={(e) =>
-                setSettings({ ...settings, defaultTranslationLanguage: e.target.value })
-              }
-              className="w-full bg-[#fbfaff] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-violet-500"
-            >
-              {TRANSLATION_LANGUAGES.map((l) => (
-                <option key={l.code} value={l.code}>
-                  {l.label}
-                </option>
-              ))}
-            </select>
-          </div>
+        <div className="flex items-center gap-3 self-start sm:self-center">
+          {saved && (
+            <span className="text-xs text-[#3B7A9E] font-extrabold">
+              ✓ Synced with Extension
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={handleSave}
+            className="vx-torn-btn vx-torn-sea"
+          >
+            <CheckCircle2 className="w-4 h-4" />
+            <span>Save Preferences</span>
+          </button>
         </div>
       </div>
 
-      {/* Audio Capture & Live Diagnostic Meter */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200/80 shadow-2xs space-y-4">
-        <h2 className="text-xs font-extrabold text-slate-800 uppercase tracking-wider">
-          Audio & Caption Preferences
-        </h2>
-
-        <div className="flex items-center justify-between gap-4 py-2.5 border-b border-slate-100">
-          <div>
-            <p className="text-sm font-bold text-slate-900">On-Screen Meeting Captions</p>
-            <p className="text-xs text-slate-500">
-              Displays live captions and translations directly on your Google Meet, Teams, or Zoom call screen.
-            </p>
-          </div>
-          <input
-            type="checkbox"
-            checked={settings.onScreenCaptionsEnabled}
-            onChange={(e) =>
-              setSettings({ ...settings, onScreenCaptionsEnabled: e.target.checked })
-            }
-            className="w-4 h-4 accent-violet-600 rounded cursor-pointer shrink-0"
-          />
-        </div>
-
-        <div className="flex items-center justify-between gap-4 py-2.5 border-b border-slate-100">
-          <div>
-            <p className="text-sm font-bold text-slate-900">Smart Live Auto-Scroll</p>
-            <p className="text-xs text-slate-500">
-              Automatically scrolls to new speech unless you scroll up to read earlier history.
-            </p>
-          </div>
-          <input
-            type="checkbox"
-            checked={settings.autoScrollLive}
-            onChange={(e) => setSettings({ ...settings, autoScrollLive: e.target.checked })}
-            className="w-4 h-4 accent-violet-600 rounded cursor-pointer shrink-0"
-          />
-        </div>
-
-        {/* Interactive Microphone Tester */}
-        <div className="pt-2 space-y-3">
-          <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-3">
-            <div>
-              <p className="text-sm font-bold text-slate-900">Test Microphone Input</p>
-              <p className="text-xs text-slate-500">
-                Verify your microphone is picking up your voice before joining a meeting.
-              </p>
+      {/* 2-Column Coastal Sketchbook Cards Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+        {/* CARD 1: Account & Multi-Language Preferences */}
+        <div className="p-6 vx-sketch-card space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <Waves className="w-5 h-5 text-[#3B7A9E]" />
+              <h2 className="text-lg font-display font-black text-[#232220]">
+                Account &amp; Multi-Language
+              </h2>
             </div>
-            <button
-              type="button"
-              onClick={testingMic ? stopMicTest : startMicTest}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer shrink-0 ${
-                testingMic
-                  ? 'bg-red-50 text-red-600 border border-red-200'
-                  : 'bg-[#f4f3f9] hover:bg-violet-50 text-slate-700 border border-slate-200'
-              }`}
-            >
-              {testingMic ? (
-                <>
-                  <Square className="w-3.5 h-3.5" />
-                  <span>Stop Mic Test</span>
-                </>
-              ) : (
-                <>
-                  <Mic className="w-3.5 h-3.5 text-violet-600" />
-                  <span>Test Microphone</span>
-                </>
-              )}
-            </button>
+            <span className="vx-tape-tag">Cloud Profile</span>
           </div>
 
-          {testingMic && (
-            <div className="p-3.5 rounded-2xl bg-[#fbfaff] border border-violet-200 space-y-1.5">
-              <div className="flex justify-between text-xs">
-                <span className="text-violet-700 font-bold">
-                  {micLevel > 5 ? '🎙️ Voice Detected' : 'Listening... Speak now'}
-                </span>
-                <span className="font-mono text-slate-500">{micLevel}%</span>
+          {user && (
+            <div className="p-3.5 rounded-xl bg-[#E5DEC9]/75 border-[1.5px] border-[#232220] flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center space-x-3 min-w-0">
+                <div className="w-9 h-9 rounded-lg bg-[#FAF7F2] border border-[#232220] flex items-center justify-center text-[#232220] shrink-0">
+                  <User className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs sm:text-sm font-extrabold text-[#232220] truncate">
+                    {user.email}
+                  </p>
+                  <p className="text-[11px] text-[#57534E]">Vinxa Live Cloud Workspace</p>
+                </div>
               </div>
-              <div className="h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-gradient-to-r from-violet-600 to-purple-500 transition-all duration-75"
-                  style={{ width: `${micLevel}%` }}
-                />
-              </div>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#88C9B9] text-[#232220] border border-[#232220] text-[11px] font-extrabold shrink-0">
+                ● Account Active
+              </span>
             </div>
           )}
 
-          {micError && <p className="text-xs text-red-600">{micError}</p>}
-        </div>
-      </div>
-
-      {/* Project Management & Task Sync Integration */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-white border border-violet-200/90 shadow-2xs space-y-4">
-        <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-2.5">
-          <div className="flex items-start xs:items-center space-x-2.5">
-            <div className="w-7 h-7 rounded-lg bg-violet-100 text-violet-600 flex items-center justify-center shrink-0">
-              <Webhook className="w-4 h-4" />
+          <div className="space-y-3 pt-1">
+            <div className="space-y-1.5">
+              <label className="text-sm font-hand font-bold text-[#232220] block">
+                Default Spoken Audio Language
+              </label>
+              <select
+                value={settings.defaultSpokenLanguage}
+                onChange={(e) =>
+                  setSettings({ ...settings, defaultSpokenLanguage: e.target.value })
+                }
+                className="w-full vx-sketch-input px-3.5 py-2.5 text-xs font-bold cursor-pointer"
+              >
+                {SPOKEN_LANGUAGES.map((l) => (
+                  <option key={l.code} value={l.code}>
+                    {l.label}
+                  </option>
+                ))}
+              </select>
             </div>
-            <div>
-              <h2 className="text-xs font-extrabold text-slate-800 uppercase tracking-wider">
-                Project Board & Task Sync (Jira & Team Tools)
+
+            <div className="space-y-1.5">
+              <label className="text-sm font-hand font-bold text-[#232220] block">
+                Default Live Bilingual Translation
+              </label>
+              <select
+                value={settings.defaultTranslationLanguage}
+                onChange={(e) =>
+                  setSettings({ ...settings, defaultTranslationLanguage: e.target.value })
+                }
+                className="w-full vx-sketch-input px-3.5 py-2.5 text-xs font-bold cursor-pointer"
+              >
+                {TRANSLATION_LANGUAGES.map((l) => (
+                  <option key={l.code} value={l.code}>
+                    {l.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        {/* CARD 2: Audio Capture & Live Microphone Diagnostic */}
+        <div className="p-6 vx-sketch-card space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <Palmtree className="w-5 h-5 text-[#3B7A9E]" />
+              <h2 className="text-lg font-display font-black text-[#232220]">
+                Audio Capture &amp; Mic Diagnostic
               </h2>
-              <p className="text-[11px] text-slate-500">
-                Automatically send meeting action items to your team's project management board.
+            </div>
+            <span className="vx-tape-tag">16kHz DSP</span>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-[#E5DEC9]/60 border border-[#232220]/40 flex items-center justify-between gap-4">
+            <div>
+              <p className="text-sm font-extrabold text-[#232220]">On-Screen Meeting Captions</p>
+              <p className="text-xs text-[#57534E]">
+                Display live floating transcript overlay on Meet, Teams &amp; Zoom.
               </p>
             </div>
-          </div>
-          <span className="px-2.5 py-1 rounded-full bg-violet-50 text-violet-700 border border-violet-200 text-[10px] font-bold uppercase tracking-wider self-start xs:self-center shrink-0">
-            Integration Active
-          </span>
-        </div>
-
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <label className="text-xs font-bold text-slate-700 block">
-              Project Board Integration Link
-            </label>
-            <button
-              type="button"
-              onClick={() =>
-                setSettings({
-                  ...settings,
-                  webhookUrl: `${API_BASE}/webhooks/test-receiver`
-                })
-              }
-              className="text-[11px] font-bold text-violet-600 hover:text-violet-800 cursor-pointer"
-            >
-              Use Default Demo Board
-            </button>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-2">
             <input
-              type="url"
-              value={settings.webhookUrl}
-              onChange={(e) => setSettings({ ...settings, webhookUrl: e.target.value })}
-              placeholder="Paste your Jira or project automation link..."
-              className="flex-1 bg-[#fbfaff] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-violet-500 min-w-0"
+              type="checkbox"
+              checked={settings.onScreenCaptionsEnabled}
+              onChange={(e) =>
+                setSettings({ ...settings, onScreenCaptionsEnabled: e.target.checked })
+              }
+              className="vx-sea-toggle"
             />
-            <button
-              type="button"
-              onClick={handleSendTestWebhook}
-              disabled={testingWebhook || !settings.webhookUrl.trim()}
-              className="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center space-x-1.5 shadow-sm shadow-violet-500/20 transition shrink-0 cursor-pointer"
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-[#E5DEC9]/60 border border-[#232220]/40 flex items-center justify-between gap-4">
+            <div>
+              <p className="text-sm font-extrabold text-[#232220]">Smart Live Auto-Scroll</p>
+              <p className="text-xs text-[#57534E]">
+                Follow latest speaker turns automatically unless you scroll up.
+              </p>
+            </div>
+            <input
+              type="checkbox"
+              checked={settings.autoScrollLive}
+              onChange={(e) => setSettings({ ...settings, autoScrollLive: e.target.checked })}
+              className="vx-sea-toggle"
+            />
+          </div>
+
+          {/* Interactive Microphone Tester */}
+          <div className="p-4 rounded-xl bg-[#E5DEC9]/75 border-[1.5px] border-[#232220] space-y-3">
+            <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-2">
+              <div>
+                <p className="text-sm font-hand font-bold text-[#232220]">Test Microphone Input</p>
+                <p className="text-[11px] text-[#57534E]">
+                  Verify your microphone picks up your voice clearly before calls.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={testingMic ? stopMicTest : startMicTest}
+                className={`px-3 py-1.5 rounded-lg text-xs font-extrabold border-[1.5px] border-[#232220] flex items-center justify-center space-x-1.5 transition cursor-pointer shrink-0 ${
+                  testingMic
+                    ? 'bg-[#E2725B] text-[#FAF7F2]'
+                    : 'bg-[#FAF7F2] hover:bg-[#88C9B9] text-[#232220]'
+                }`}
+              >
+                {testingMic ? (
+                  <>
+                    <Square className="w-3 h-3" />
+                    <span>Stop Mic Test</span>
+                  </>
+                ) : (
+                  <>
+                    <Mic className="w-3.5 h-3.5" />
+                    <span>Test Microphone</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            <div className="h-3 bg-[#FAF7F2] border border-[#232220] rounded-full overflow-hidden">
+              <div
+                className="h-full bg-[#88C9B9] transition-all duration-75"
+                style={{ width: `${testingMic ? micLevel : 0}%` }}
+              />
+            </div>
+
+            <div className="flex justify-between text-[11px] font-bold text-[#57534E]">
+              <span className={testingMic && micLevel > 5 ? 'text-[#232220]' : ''}>
+                {testingMic
+                  ? micLevel > 5
+                    ? `● Voice Detected — ${micLevel}%`
+                    : 'Listening... Speak now'
+                  : 'Click "Test Microphone" to check input'}
+              </span>
+              <span>16kHz Stream</span>
+            </div>
+
+            {micError && <p className="text-xs text-[#E2725B] font-extrabold">{micError}</p>}
+          </div>
+        </div>
+
+        {/* CARD 3: Project Board & Jira Task Sync Webhook */}
+        <div className="p-6 vx-sketch-card space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center space-x-2">
+              <Anchor className="w-5 h-5 text-[#3B7A9E]" />
+              <h2 className="text-lg font-display font-black text-[#232220]">
+                Project Board &amp; Jira Sync
+              </h2>
+            </div>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#88C9B9] text-[#232220] border border-[#232220] text-[10px] font-extrabold uppercase tracking-wider">
+              ● Integration Active
+            </span>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label className="text-sm font-hand font-bold text-[#232220] block">
+                Project Board Integration Link
+              </label>
+              <button
+                type="button"
+                onClick={() =>
+                  setSettings({
+                    ...settings,
+                    webhookUrl: `${API_BASE}/webhooks/test-receiver`
+                  })
+                }
+                className="text-xs font-extrabold text-[#3B7A9E] hover:underline cursor-pointer"
+              >
+                Use Default Demo Board
+              </button>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-2.5">
+              <input
+                type="url"
+                value={settings.webhookUrl}
+                onChange={(e) => setSettings({ ...settings, webhookUrl: e.target.value })}
+                placeholder="Paste your Jira or project automation link..."
+                className="flex-1 vx-sketch-input px-3.5 py-2.5 text-xs font-semibold min-w-0"
+              />
+              <button
+                type="button"
+                onClick={handleSendTestWebhook}
+                disabled={testingWebhook || !settings.webhookUrl.trim()}
+                className="vx-torn-btn vx-torn-sea py-2 px-4 text-sm shrink-0"
+              >
+                <Send className="w-3.5 h-3.5" />
+                <span>{testingWebhook ? 'Testing...' : 'Test Connection'}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-sm font-hand font-bold text-[#232220] block">
+              Integration Passcode{' '}
+              <span className="text-[#57534E] font-normal text-xs">(Optional)</span>
+            </label>
+            <input
+              type="password"
+              value={settings.webhookSecret || ''}
+              onChange={(e) => setSettings({ ...settings, webhookSecret: e.target.value })}
+              placeholder="Optional project board verification key"
+              className="w-full vx-sketch-input px-3.5 py-2.5 text-xs font-semibold"
+            />
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-[#E5DEC9]/60 border border-[#232220]/40 flex items-center justify-between gap-4">
+            <div>
+              <p className="text-sm font-extrabold text-[#232220]">
+                Automatically Sync Action Items After Each Meeting
+              </p>
+              <p className="text-xs text-[#57534E]">
+                Pushes newly extracted Jira tasks as soon as your meeting summary completes.
+              </p>
+            </div>
+            <input
+              type="checkbox"
+              checked={Boolean(settings.webhookAutoPush)}
+              onChange={(e) => setSettings({ ...settings, webhookAutoPush: e.target.checked })}
+              className="vx-sea-toggle"
+            />
+          </div>
+
+          {webhookTestError && (
+            <div className="p-3 rounded-xl bg-[#E2725B]/20 border-[1.5px] border-[#E2725B] flex items-center space-x-2 text-xs text-[#232220] font-extrabold">
+              <AlertCircle className="w-4 h-4 text-[#E2725B] shrink-0" />
+              <span>{webhookTestError}</span>
+            </div>
+          )}
+
+          {webhookTestResult && (
+            <div
+              className={`p-3 rounded-xl border-[1.5px] border-[#232220] text-xs font-extrabold ${
+                webhookTestResult.success
+                  ? 'bg-[#88C9B9]/45 text-[#232220]'
+                  : 'bg-[#E2725B]/25 text-[#232220]'
+              }`}
             >
-              <Send className="w-3.5 h-3.5" />
-              <span>{testingWebhook ? 'Testing...' : 'Test Connection'}</span>
-            </button>
-          </div>
-        </div>
-
-        <div className="space-y-1.5">
-          <label className="text-xs font-bold text-slate-700 block">
-            Integration Passcode <span className="text-slate-400 font-normal">(Optional)</span>
-          </label>
-          <input
-            type="password"
-            value={settings.webhookSecret || ''}
-            onChange={(e) => setSettings({ ...settings, webhookSecret: e.target.value })}
-            placeholder="Optional project board verification key"
-            className="w-full bg-[#fbfaff] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-violet-500"
-          />
-        </div>
-
-        <div className="flex items-center justify-between gap-4 py-2.5 border-t border-slate-100">
-          <div>
-            <p className="text-sm font-bold text-slate-900">
-              Automatically Sync Action Items After Each Meeting
-            </p>
-            <p className="text-xs text-slate-500">
-              Sends newly extracted action items to your project board as soon as your meeting summary is ready.
-            </p>
-          </div>
-          <input
-            type="checkbox"
-            checked={Boolean(settings.webhookAutoPush)}
-            onChange={(e) => setSettings({ ...settings, webhookAutoPush: e.target.checked })}
-            className="w-4 h-4 accent-violet-600 rounded cursor-pointer shrink-0"
-          />
-        </div>
-
-        {webhookTestError && (
-          <div className="p-3.5 rounded-2xl bg-red-50 border border-red-200 flex items-center space-x-2 text-xs text-red-700 font-semibold">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>{webhookTestError}</span>
-          </div>
-        )}
-
-        {webhookTestResult && (
-          <div
-            className={`p-3.5 rounded-2xl border flex items-center justify-between gap-3 ${
-              webhookTestResult.success
-                ? 'bg-emerald-50/70 border-emerald-200 text-emerald-800'
-                : 'bg-red-50/70 border-red-200 text-red-800'
-            }`}
-          >
-            <span className="text-xs font-bold">
               {webhookTestResult.success
                 ? '✓ Project Board Connection Verified Successfully'
                 : '✕ Unable to reach the specified integration link'}
-            </span>
-          </div>
-        )}
-      </div>
-
-      {/* Data Retention & Workspace Maintenance */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200/80 shadow-2xs space-y-4">
-        <h2 className="text-xs font-extrabold text-slate-800 uppercase tracking-wider">
-          Data Retention & Workspace Maintenance
-        </h2>
-
-        <div className="space-y-2">
-          <label className="text-xs font-bold text-slate-700 block">
-            Automatic Meeting Retention Window
-          </label>
-          <select
-            value={settings.autoPurgeDays}
-            onChange={(e) => setSettings({ ...settings, autoPurgeDays: Number(e.target.value) })}
-            className="w-full bg-[#fbfaff] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-violet-500"
-          >
-            <option value={7}>7 Days (High Privacy)</option>
-            <option value={30}>30 Days (Recommended)</option>
-            <option value={90}>90 Days</option>
-            <option value={365}>1 Year</option>
-          </select>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100">
-          <button
-            type="button"
-            onClick={handleExportAllData}
-            className="px-4 py-2 rounded-xl bg-[#f4f3f9] hover:bg-violet-50 text-slate-700 border border-slate-200 text-xs font-bold flex items-center space-x-1.5 transition cursor-pointer"
-          >
-            <Download className="w-3.5 h-3.5 text-violet-600" />
-            <span>Download Workspace Backup</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handlePurgeEmptySessions}
-            disabled={cleaningEmpty || emptySessions.length === 0}
-            className="px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 disabled:opacity-40 text-red-600 border border-red-200 text-xs font-bold flex items-center space-x-1.5 transition cursor-pointer"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-            <span>
-              {cleaningEmpty
-                ? 'Cleaning...'
-                : `Clean Up Empty Sessions (${emptySessions.length})`}
-            </span>
-          </button>
-
-          {cleanResult && (
-            <span className="text-xs text-emerald-700 font-bold">{cleanResult}</span>
+            </div>
           )}
         </div>
+
+        {/* CARD 4: Data Retention & Workspace Maintenance */}
+        <div className="p-6 vx-sketch-card space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <Star className="w-5 h-5 text-[#E2725B]" />
+              <h2 className="text-lg font-display font-black text-[#232220]">
+                Data Retention &amp; Maintenance
+              </h2>
+            </div>
+            <span className="vx-tape-tag">Privacy</span>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-sm font-hand font-bold text-[#232220] block">
+              Automatic Meeting Retention Window
+            </label>
+            <select
+              value={settings.autoPurgeDays}
+              onChange={(e) => setSettings({ ...settings, autoPurgeDays: Number(e.target.value) })}
+              className="w-full vx-sketch-input px-3.5 py-2.5 text-xs font-bold cursor-pointer"
+            >
+              <option value={7}>7 Days (High Privacy)</option>
+              <option value={30}>30 Days (Recommended)</option>
+              <option value={90}>90 Days</option>
+              <option value={365}>1 Year</option>
+            </select>
+            <p className="text-[11px] text-[#57534E] pt-0.5">
+              Raw audio streams are processed ephemerally in real time and never stored as permanent audio files.
+            </p>
+          </div>
+
+          <div className="space-y-2.5 pt-2 vx-dashed-rule">
+            <button
+              type="button"
+              onClick={handleExportAllData}
+              className="w-full vx-ink-btn py-2.5"
+            >
+              <Download className="w-4 h-4 text-[#3B7A9E]" />
+              <span>Download Workspace Backup (.json)</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handlePurgeEmptySessions}
+              disabled={cleaningEmpty || emptySessions.length === 0}
+              className="w-full py-2.5 px-4 rounded-xl bg-[#E2725B] hover:brightness-105 disabled:opacity-45 text-[#FAF7F2] border-[1.5px] border-[#232220] shadow-[2px_2.5px_0px_rgba(35,34,32,0.18)] font-hand text-base flex items-center justify-center space-x-2 transition cursor-pointer"
+            >
+              <Trash2 className="w-4 h-4" />
+              <span>
+                {cleaningEmpty
+                  ? 'Cleaning...'
+                  : `Clean Up Empty Sessions (${emptySessions.length})`}
+              </span>
+            </button>
+
+            {cleanResult && (
+              <p className="text-xs text-[#3B7A9E] font-extrabold text-center">{cleanResult}</p>
+            )}
+          </div>
+        </div>
       </div>
 
-      {/* Save Button */}
-      <div className="flex items-center space-x-4">
-        <button
-          type="button"
-          onClick={handleSave}
-          className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold text-xs flex items-center space-x-2 shadow-md shadow-violet-500/25 transition cursor-pointer"
-        >
-          <CheckCircle2 className="w-4 h-4" />
-          <span>Save Preferences</span>
-        </button>
-
-        {saved && (
-          <span className="text-xs text-emerald-700 font-bold">
-            ✓ Preferences saved & synced with Chrome Extension.
-          </span>
-        )}
+      {/* Bottom Right Consent Stamp */}
+      <div className="flex justify-end pt-2">
+        <ConsentVerifiedStamp />
       </div>
     </div>
   );

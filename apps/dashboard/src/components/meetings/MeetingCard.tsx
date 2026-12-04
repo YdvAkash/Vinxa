@@ -11,7 +11,6 @@ import {
   MessageSquareText,
   CheckCircle2,
   CheckSquare,
-  Sparkles,
   Link2,
   Check
 } from 'lucide-react';
@@ -30,7 +29,9 @@ export const MeetingCard: React.FC<MeetingCardProps> = ({ meeting, onSelect, onD
     try {
       const updated = await api.enablePublicShare(meeting.id);
       if (updated.shareToken) {
-        await navigator.clipboard.writeText(`${window.location.origin}/?share=${updated.shareToken}`);
+        await navigator.clipboard.writeText(
+          `${window.location.origin}/?share=${updated.shareToken}`
+        );
         setCopiedShare(true);
         setTimeout(() => setCopiedShare(false), 2500);
       }
@@ -72,7 +73,7 @@ export const MeetingCard: React.FC<MeetingCardProps> = ({ meeting, onSelect, onD
           onSelect(meeting);
         }
       }}
-      className="p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-violet-300 hover:shadow-md hover:shadow-violet-500/5 transition-all cursor-pointer group relative flex flex-col justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-violet-500/30"
+      className="p-5 vx-sketch-card vx-sketch-card-hover cursor-pointer group relative flex flex-col justify-between gap-4 focus:outline-none"
     >
       <div>
         <div className="flex items-start justify-between gap-2 mb-3">
@@ -86,10 +87,10 @@ export const MeetingCard: React.FC<MeetingCardProps> = ({ meeting, onSelect, onD
               type="button"
               onClick={handleQuickShare}
               title="Copy public share link"
-              className="p-1.5 rounded-lg hover:bg-violet-50 text-slate-400 hover:text-violet-600 transition"
+              className="p-1.5 rounded-lg hover:bg-[#E5DEC9] text-[#57534E] hover:text-[#232220] transition cursor-pointer"
             >
               {copiedShare ? (
-                <Check className="w-3.5 h-3.5 text-emerald-600" />
+                <Check className="w-3.5 h-3.5 text-[#3B7A9E]" />
               ) : (
                 <Link2 className="w-3.5 h-3.5" />
               )}
@@ -99,36 +100,32 @@ export const MeetingCard: React.FC<MeetingCardProps> = ({ meeting, onSelect, onD
                 type="button"
                 onClick={handleDelete}
                 aria-label={`Delete ${meeting.title}`}
-                className="p-1.5 rounded-lg hover:bg-red-50 text-slate-400 hover:text-red-500 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition"
+                className="p-1.5 rounded-lg hover:bg-[#E2725B]/20 text-[#57534E] hover:text-[#E2725B] sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition cursor-pointer"
                 title="Delete session"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
             )}
-            <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-violet-600 group-hover:translate-x-0.5 transition" />
+            <ChevronRight className="w-4 h-4 text-[#57534E] group-hover:text-[#232220] group-hover:translate-x-0.5 transition" />
           </div>
         </div>
 
-        <h3 className="font-bold text-sm sm:text-base text-slate-900 group-hover:text-violet-700 transition line-clamp-2 leading-snug">
+        <h3 className="font-extrabold text-sm sm:text-base text-[#232220] group-hover:text-[#3B7A9E] transition line-clamp-2 leading-snug">
           {meeting.title}
         </h3>
       </div>
 
-      <div className="space-y-2.5 pt-3 border-t border-slate-100">
-        {/* Intelligence Badges */}
+      <div className="space-y-2.5 pt-3 vx-dashed-rule">
+        {/* Masking-Tape & Coastal Intelligence Pills */}
         <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-violet-50 text-violet-700 border border-violet-200/70 font-semibold">
-            <Sparkles className="w-3 h-3 text-violet-600" />
-            <span>AI Summary</span>
-          </span>
           {turnCount > 0 && (
-            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-medium">
-              <MessageSquareText className="w-3 h-3 text-violet-500" />
+            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md bg-[#7C93A6] text-[#FAF7F2] border border-[#232220] font-bold">
+              <MessageSquareText className="w-3 h-3" />
               <span>{turnCount} turns</span>
             </span>
           )}
           {decisionCount > 0 && (
-            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/70 font-medium">
+            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md bg-[#88C9B9]/65 text-[#232220] border border-[#232220] font-bold">
               <CheckCircle2 className="w-3 h-3" />
               <span>
                 {decisionCount} decision{decisionCount > 1 ? 's' : ''}
@@ -136,25 +133,25 @@ export const MeetingCard: React.FC<MeetingCardProps> = ({ meeting, onSelect, onD
             </span>
           )}
           {actionCount > 0 && (
-            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200/70 font-medium">
-              <CheckSquare className="w-3 h-3" />
+            <span className="vx-tape-tag">
+              <CheckSquare className="w-3 h-3 text-[#E2725B]" />
               <span>
-                {actionCount} action{actionCount > 1 ? 's' : ''}
+                {actionCount} task{actionCount > 1 ? 's' : ''}
               </span>
             </span>
           )}
         </div>
 
         {/* Date & Speakers Footer */}
-        <div className="flex items-center justify-between text-xs text-slate-500">
+        <div className="flex items-center justify-between text-xs text-[#57534E] font-semibold">
           <div className="flex items-center space-x-1.5">
-            <Calendar className="w-3.5 h-3.5 text-slate-400" />
+            <Calendar className="w-3.5 h-3.5" />
             <span>
               {formattedDate} · {formattedTime}
             </span>
           </div>
           <div className="flex items-center space-x-1">
-            <Users className="w-3.5 h-3.5 text-slate-400" />
+            <Users className="w-3.5 h-3.5" />
             <span>
               {speakerCount} {speakerCount === 1 ? 'speaker' : 'speakers'}
             </span>

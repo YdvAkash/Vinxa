@@ -10,9 +10,7 @@ import {
   Plus,
   Sparkles,
   Calendar,
-  CheckSquare,
   Users,
-  Clock,
   ExternalLink,
   MoreVertical,
   Trash2,
@@ -21,6 +19,7 @@ import {
   Check
 } from 'lucide-react';
 import { api } from '../services/api';
+import { EmptyBeachChairIllustration } from '../components/ui/CoastalArtwork';
 
 interface OverviewProps {
   meetings: Meeting[];
@@ -102,40 +101,38 @@ export const Overview: React.FC<OverviewProps> = ({
   return (
     <div className="space-y-6">
       {/* =====================================================================
-          HERO BANNER
+          COASTAL SCRAPBOOK HERO BANNER (matches approved Screen 4)
           ===================================================================== */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#f3effe] via-[#ebe4ff] to-[#e2d8ff] border border-violet-200/80 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xs">
-        <div className="absolute -right-12 -top-12 w-72 h-72 rounded-full bg-violet-400/20 blur-3xl pointer-events-none" />
-        <div className="absolute left-1/2 -bottom-16 w-64 h-64 rounded-full bg-purple-400/15 blur-3xl pointer-events-none" />
-
+      <div className="vx-sketch-card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 overflow-hidden">
         <div className="space-y-3.5 max-w-xl relative z-10">
-          <div className="text-[11px] font-extrabold uppercase tracking-widest text-violet-600">
-            AI MEETING INTELLIGENCE
-          </div>
-          <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-slate-900 tracking-tight leading-[1.16]">
-            Turn every meeting into <span className="text-violet-600">actionable</span>
-            <br className="hidden sm:inline" /> knowledge.
+          <span className="vx-tape-tag uppercase tracking-widest">AI MEETING INTELLIGENCE</span>
+          <h1 className="text-2xl sm:text-3xl lg:text-[36px] font-display font-black text-[#232220] tracking-tight leading-[1.15]">
+            Turn every meeting into{' '}
+            <span className="underline decoration-[#E2725B] decoration-wavy underline-offset-4">
+              actionable
+            </span>{' '}
+            knowledge.
           </h1>
-          <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-            Real-time captions, multi-language translation, AI summaries, key decisions and action items — all in one place.
+          <p className="text-[#57534E] text-xs sm:text-sm leading-relaxed font-semibold">
+            Real-time captions, multi-language translation, AI summaries, key decisions and Jira action items — captured cleanly in your coastal field journal.
           </p>
 
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             <button
               type="button"
               onClick={onGoToLive}
-              className="w-full xs:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold text-xs flex items-center justify-center space-x-2 shadow-md shadow-violet-500/25 transition cursor-pointer"
+              className="vx-torn-btn vx-torn-coral"
             >
-              <Play className="w-3.5 h-3.5 fill-white" />
+              <Play className="w-3.5 h-3.5 fill-current" />
               <span>{activeMeeting ? 'Live Session Active' : 'Open Live Monitor'}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setShowModal(true)}
-              className="flex-1 xs:flex-initial px-4 py-2.5 rounded-xl bg-white hover:bg-violet-50 text-slate-800 font-bold text-xs flex items-center justify-center space-x-1.5 border border-slate-200/90 shadow-2xs transition cursor-pointer"
+              className="vx-torn-btn vx-torn-sea"
             >
-              <Plus className="w-4 h-4 text-slate-700" />
+              <Plus className="w-4 h-4" />
               <span>New Session</span>
             </button>
 
@@ -143,209 +140,179 @@ export const Overview: React.FC<OverviewProps> = ({
               <button
                 type="button"
                 onClick={() => onGoToCopilot()}
-                className="flex-1 xs:flex-initial px-4 py-2.5 rounded-xl bg-white hover:bg-violet-50 text-slate-800 font-bold text-xs flex items-center justify-center space-x-1.5 border border-slate-200/90 shadow-2xs transition cursor-pointer"
+                className="vx-torn-btn vx-torn-sky"
               >
-                <Sparkles className="w-4 h-4 text-violet-600" />
+                <Sparkles className="w-4 h-4" />
                 <span>Ask Vinxa AI</span>
               </button>
             )}
           </div>
         </div>
 
-        {/* Right Side: Floating 3D Frosted Glass Visuals */}
-        <div className="hidden md:flex items-center justify-center relative w-80 h-44 shrink-0 select-none">
-          <div className="w-56 h-36 rounded-2xl bg-white/45 backdrop-blur-md border border-white/80 shadow-lg transform -rotate-3 flex flex-col justify-between p-4">
-            <div className="flex items-center space-x-1.5">
-              <span className="w-2 h-2 rounded-full bg-violet-400" />
-              <span className="w-2 h-2 rounded-full bg-purple-300" />
-              <span className="w-2 h-2 rounded-full bg-indigo-200" />
-            </div>
-            <div className="flex items-center justify-center space-x-1.5 py-2">
-              {[14, 26, 18, 30, 12, 22, 28, 16, 24, 14].map((h, idx) => (
-                <span
-                  key={idx}
-                  className="w-1.5 rounded-full bg-gradient-to-t from-violet-600 to-purple-400"
-                  style={{ height: `${h}px` }}
-                />
-              ))}
-            </div>
-            <div className="h-2 w-2/3 mx-auto rounded-full bg-violet-300/60" />
-          </div>
-
-          <div className="absolute left-3 top-6 w-14 h-12 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-lg shadow-violet-500/30 flex items-center justify-center transform -rotate-6">
-            <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M4 6.5A2.5 2.5 0 016.5 4h7A2.5 2.5 0 0116 6.5v11a2.5 2.5 0 01-2.5 2.5h-7A2.5 2.5 0 014 17.5v-11zm13.5 3l3.5-2.2v9.4L17.5 14.5v-5z" />
-            </svg>
-          </div>
-
-          <div className="absolute right-1 top-3 px-3.5 py-2.5 rounded-2xl bg-white/80 backdrop-blur-md border border-white shadow-md flex items-center space-x-2.5 transform rotate-3">
-            <span className="text-xs font-extrabold text-violet-600 bg-violet-100 px-1.5 py-0.5 rounded-md">
-              A/文
-            </span>
-            <div className="space-y-1">
-              <div className="w-12 h-1.5 rounded-full bg-violet-300" />
-              <div className="w-8 h-1.5 rounded-full bg-violet-200" />
-            </div>
-          </div>
-
-          <div className="absolute right-8 bottom-2 w-11 h-11 rounded-2xl bg-white/85 backdrop-blur-md border border-white shadow-md flex items-center justify-center text-violet-600 transform rotate-6">
-            <Sparkles className="w-5 h-5" />
-          </div>
+        {/* Right Side: Hand-Illustrated Coastal Sun, Seagulls & Soundwave Sketch */}
+        <div className="hidden md:flex items-center justify-center relative w-72 h-40 shrink-0 select-none">
+          <svg viewBox="0 0 260 150" fill="none" className="w-full h-full">
+            {/* Rising Sun */}
+            <circle cx="195" cy="44" r="21" fill="#E2725B" fillOpacity="0.32" stroke="#232220" strokeWidth="1.8" strokeDasharray="5 4" />
+            <path
+              d="M195 14V20M195 68V74M165 44H171M219 44H225M174 23L178 27M212 61L216 65M216 23L212 27M178 61L174 65"
+              stroke="#232220"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            {/* Seagulls */}
+            <path d="M98 34C102 30 106 30.5 109 34C112 30.5 116 30 120 34" stroke="#232220" strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M132 25C135 22.5 138 23 140 25C142 23 145 22.5 148 25" stroke="#232220" strokeWidth="1.5" strokeLinecap="round" />
+            {/* Soundwave Ocean Peaks */}
+            <path
+              d="M36 96H68L82 62L96 116L112 48L128 112L142 74L156 102L170 84L184 96H226"
+              stroke="#3B7A9E"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* Gentle Shoreline Waves */}
+            <path
+              d="M44 126C64 118 84 134 106 126C128 118 148 134 170 126C192 118 208 130 222 125"
+              stroke="#232220"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
         </div>
       </div>
 
       {/* =====================================================================
-          4 KPI METRIC CARDS WITH SMOOTH SVG SPARKLINES
+          4 HAND-INKED KPI METRIC CARDS WITH WAVE SPARKLINES
           ===================================================================== */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs flex items-center justify-between">
-          <div className="space-y-1.5">
-            <div className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center">
-                <Calendar className="w-4 h-4" />
+        <div className="p-5 vx-sketch-card flex flex-col justify-between gap-3">
+          <div className="flex items-start justify-between">
+            <div>
+              <div className="text-xs font-hand text-[#57534E] uppercase tracking-wider">
+                Total Meetings
               </div>
-              <div>
-                <div className="text-xs font-semibold text-slate-500">Total Meetings</div>
-                <div className="text-2xl font-extrabold text-slate-900 leading-tight">
-                  {meetings.length}
-                </div>
+              <div className="text-3xl font-display font-black text-[#232220] mt-0.5">
+                {meetings.length}
               </div>
             </div>
-            <div className="text-[11px] font-bold text-emerald-600 flex items-center space-x-1 pt-0.5">
-              <span>↑ {completedMeetings.length} analyzed</span>
-              <span className="text-slate-400 font-normal">this month</span>
-            </div>
+            <svg className="w-20 h-9 text-[#3B7A9E] shrink-0" viewBox="0 0 80 36" fill="none">
+              <path
+                d="M2 28C14 28 18 18 28 20C38 22 44 30 54 18C64 6 70 10 78 6"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+            </svg>
           </div>
-          <svg className="w-20 h-10 text-violet-500 shrink-0" viewBox="0 0 80 36" fill="none">
-            <path
-              d="M2 28C14 28 18 18 28 20C38 22 44 30 54 18C64 6 70 10 78 6"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-          </svg>
+          <div className="pt-2 vx-dashed-rule text-xs text-[#57534E] font-semibold">
+            <strong className="text-[#3B7A9E]">{completedMeetings.length} analyzed</strong> this month
+          </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs flex items-center justify-between">
-          <div className="space-y-1.5">
-            <div className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
-                <CheckSquare className="w-4 h-4" />
+        <div className="p-5 vx-sketch-card flex flex-col justify-between gap-3">
+          <div className="flex items-start justify-between">
+            <div>
+              <div className="text-xs font-hand text-[#57534E] uppercase tracking-wider">
+                Confirmed Decisions
               </div>
-              <div>
-                <div className="text-xs font-semibold text-slate-500">Confirmed Decisions</div>
-                <div className="text-2xl font-extrabold text-slate-900 leading-tight">
-                  {totalDecisions}
-                </div>
+              <div className="text-3xl font-display font-black text-[#232220] mt-0.5">
+                {totalDecisions}
               </div>
             </div>
-            <div className="text-[11px] font-bold text-emerald-600 flex items-center space-x-1 pt-0.5">
-              <span>↑ +100%</span>
-              <span className="text-slate-400 font-normal">evidence-linked</span>
-            </div>
+            <svg className="w-20 h-9 text-[#88C9B9] shrink-0" viewBox="0 0 80 36" fill="none">
+              <path
+                d="M2 30C16 26 22 24 34 22C46 20 54 10 66 12C72 13 75 8 78 5"
+                stroke="currentColor"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+              />
+            </svg>
           </div>
-          <svg className="w-20 h-10 text-emerald-500 shrink-0" viewBox="0 0 80 36" fill="none">
-            <path
-              d="M2 30C16 26 22 24 34 22C46 20 54 10 66 12C72 13 75 8 78 5"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-          </svg>
+          <div className="pt-2 vx-dashed-rule text-xs text-[#57534E] font-semibold">
+            <strong className="text-[#232220]">100%</strong> evidence-linked
+          </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs flex items-center justify-between">
-          <div className="space-y-1.5">
-            <div className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
-                <CheckSquare className="w-4 h-4" />
+        <div className="p-5 vx-sketch-card flex flex-col justify-between gap-3">
+          <div className="flex items-start justify-between">
+            <div>
+              <div className="text-xs font-hand text-[#57534E] uppercase tracking-wider">
+                Action Items
               </div>
-              <div>
-                <div className="text-xs font-semibold text-slate-500">Action Items</div>
-                <div className="text-2xl font-extrabold text-slate-900 leading-tight">
-                  {totalActionItems}
-                </div>
+              <div className="text-3xl font-display font-black text-[#232220] mt-0.5">
+                {totalActionItems}
               </div>
             </div>
-            <div className="text-[11px] font-bold text-emerald-600 flex items-center space-x-1 pt-0.5">
-              <span>↑ Tracked</span>
-              <span className="text-slate-400 font-normal">with owners</span>
-            </div>
+            <svg className="w-20 h-9 text-[#E2725B] shrink-0" viewBox="0 0 80 36" fill="none">
+              <path
+                d="M2 26C14 28 24 16 36 20C48 24 56 12 68 14C73 15 76 8 78 6"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+            </svg>
           </div>
-          <svg className="w-20 h-10 text-amber-500 shrink-0" viewBox="0 0 80 36" fill="none">
-            <path
-              d="M2 26C14 28 24 16 36 20C48 24 56 12 68 14C73 15 76 8 78 6"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-          </svg>
+          <div className="pt-2 vx-dashed-rule text-xs text-[#57534E] font-semibold">
+            <strong className="text-[#E2725B]">Tracked</strong> with Jira owners
+          </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs flex items-center justify-between">
-          <div className="space-y-1.5">
-            <div className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
-                <Users className="w-4 h-4" />
+        <div className="p-5 vx-sketch-card flex flex-col justify-between gap-3">
+          <div className="flex items-start justify-between">
+            <div>
+              <div className="text-xs font-hand text-[#57534E] uppercase tracking-wider">
+                Spoken Turns
               </div>
-              <div>
-                <div className="text-xs font-semibold text-slate-500">Spoken Turns</div>
-                <div className="text-2xl font-extrabold text-slate-900 leading-tight">
-                  {totalTranscriptTurns}
-                </div>
+              <div className="text-3xl font-display font-black text-[#232220] mt-0.5">
+                {totalTranscriptTurns}
               </div>
             </div>
-            <div className="text-[11px] font-bold text-emerald-600 flex items-center space-x-1 pt-0.5">
-              <span>↑ Searchable</span>
-              <span className="text-slate-400 font-normal">across workspace</span>
-            </div>
+            <svg className="w-20 h-9 text-[#7C93A6] shrink-0" viewBox="0 0 80 36" fill="none">
+              <path
+                d="M2 29C15 24 25 28 38 18C51 8 60 18 70 10C74 7 76 6 78 5"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+            </svg>
           </div>
-          <svg className="w-20 h-10 text-sky-500 shrink-0" viewBox="0 0 80 36" fill="none">
-            <path
-              d="M2 29C15 24 25 28 38 18C51 8 60 18 70 10C74 7 76 6 78 5"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-          </svg>
+          <div className="pt-2 vx-dashed-rule text-xs text-[#57534E] font-semibold">
+            <strong className="text-[#3B7A9E]">Searchable</strong> across workspace
+          </div>
         </div>
       </div>
 
       {/* =====================================================================
-          FULL-WIDTH RECENT MEETING SESSIONS (With Given Platform Icons)
+          RECENT MEETING SESSIONS + COASTAL EMPTY STATE MOTIF
           ===================================================================== */}
-      <div className="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-2xs space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center shrink-0">
-              <Calendar className="w-4 h-4" />
-            </div>
-            <div>
-              <h2 className="text-base font-extrabold text-slate-900">
-                Recent Meeting Sessions
-              </h2>
-              <p className="text-xs text-slate-500">
-                Automatically named from your meeting or discussion.
-              </p>
-            </div>
+      <div className="space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 className="text-xl font-display font-black text-[#232220]">
+              Recent Meetings
+            </h2>
+            <p className="text-xs text-[#57534E]">
+              Automatically named from your meeting discussion and diarized by speaker.
+            </p>
           </div>
 
-          {/* Platform Filter Pills using meet_icon.png, teams_icon.png, zoom_icon.png */}
-          <div className="flex flex-wrap items-center gap-1.5 bg-[#f4f3f9] p-1 rounded-xl border border-slate-200/60 self-start">
+          {/* Hand-Inked Platform Filter Pills */}
+          <div className="flex flex-wrap items-center gap-1.5 self-start sm:self-center">
             {[
               { id: 'ALL', label: 'All', icon: null },
               { id: 'GOOGLE_MEET', label: 'Google Meet', icon: meetIconUrl },
-              { id: 'MICROSOFT_TEAMS', label: 'Teams', icon: teamsIconUrl },
+              { id: 'MICROSOFT_TEAMS', label: 'MS Teams', icon: teamsIconUrl },
               { id: 'ZOOM', label: 'Zoom', icon: zoomIconUrl }
             ].map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setPlatformFilter(tab.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-full text-xs font-bold border-[1.5px] border-[#232220] transition flex items-center space-x-1.5 cursor-pointer ${
                   platformFilter === tab.id
-                    ? 'bg-violet-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                    ? 'bg-[#88C9B9] text-[#232220] shadow-[1.5px_2px_0px_rgba(35,34,32,0.2)]'
+                    : 'bg-[#FAF7F2] text-[#57534E] hover:text-[#232220] hover:bg-[#E5DEC9]'
                 }`}
               >
                 {tab.icon && (
@@ -361,22 +328,22 @@ export const Overview: React.FC<OverviewProps> = ({
           </div>
         </div>
 
-        {/* Sessions Rows */}
         {filteredByPlatform.length === 0 ? (
-          <div className="p-10 text-center rounded-2xl bg-[#fbfaff] border border-dashed border-violet-200 space-y-3">
-            <p className="text-sm font-bold text-slate-800">
+          <div className="p-10 text-center vx-sketch-card space-y-3">
+            <EmptyBeachChairIllustration className="w-48 h-40" />
+            <p className="text-xl font-hand font-bold text-[#232220]">
               {platformFilter === 'ALL'
-                ? 'No Meeting Sessions Recorded Yet'
+                ? 'No sessions saved yet. Grab some memories! 🌊'
                 : `No ${platformFilter.replace('_', ' ')} Sessions Found`}
             </p>
-            <p className="text-xs text-slate-500 max-w-md mx-auto">
+            <p className="text-xs text-[#57534E] max-w-md mx-auto">
               Join a Google Meet, Microsoft Teams, or Zoom call and click the Vinxa Live extension icon to capture live captions and generate AI summaries.
             </p>
-            <div className="flex justify-center gap-2 pt-1">
+            <div className="flex justify-center gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => setShowModal(true)}
-                className="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs transition cursor-pointer"
+                className="vx-torn-btn vx-torn-sea"
               >
                 + New Session
               </button>
@@ -384,7 +351,7 @@ export const Overview: React.FC<OverviewProps> = ({
                 <button
                   type="button"
                   onClick={() => setPlatformFilter('ALL')}
-                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition cursor-pointer"
+                  className="vx-ink-btn"
                 >
                   Show All
                 </button>
@@ -392,78 +359,80 @@ export const Overview: React.FC<OverviewProps> = ({
             </div>
           </div>
         ) : (
-          <div className="space-y-3">
-            {filteredByPlatform.map((meeting) => {
-              const dateStr = new Date(meeting.createdAt).toLocaleDateString(undefined, {
-                month: 'short',
-                day: 'numeric',
-                year: 'numeric'
-              });
-              const timeStr = new Date(meeting.createdAt).toLocaleTimeString([], {
-                hour: '2-digit',
-                minute: '2-digit'
-              });
-              const turns = meeting.segmentCount ?? 0;
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+            <div className="lg:col-span-2 space-y-3.5">
+              {filteredByPlatform.map((meeting) => {
+                const dateStr = new Date(meeting.createdAt).toLocaleDateString(undefined, {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric'
+                });
+                const timeStr = new Date(meeting.createdAt).toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit'
+                });
+                const turns = meeting.segmentCount ?? 0;
+                const speakers = meeting.participantCount ?? 1;
 
-              return (
-                <div
-                  key={meeting.id}
-                  onClick={() => onSelectMeeting(meeting)}
-                  className="p-3.5 sm:p-4 rounded-2xl bg-[#fbfaff] hover:bg-violet-50/50 border border-slate-200/80 hover:border-violet-300 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer group relative"
-                >
-                  <div className="flex items-center space-x-3.5 min-w-0">
-                    <PlatformIcon platform={meeting.platform} className="w-10 h-10" />
-                    <div className="min-w-0">
-                      <h3 className="text-sm font-bold text-slate-900 group-hover:text-violet-700 truncate transition">
-                        {meeting.title}
-                      </h3>
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mt-0.5">
-                        <span className="inline-flex items-center space-x-1">
-                          <Calendar className="w-3 h-3 text-slate-400" />
-                          <span>{dateStr}</span>
-                        </span>
-                        <span>·</span>
-                        <span>{timeStr}</span>
-                        <span>·</span>
-                        <span className="inline-flex items-center space-x-1">
-                          <Clock className="w-3 h-3 text-slate-400" />
-                          <span>{turns > 0 ? `${turns} turns` : 'Live / Ready'}</span>
-                        </span>
+                return (
+                  <div
+                    key={meeting.id}
+                    onClick={() => onSelectMeeting(meeting)}
+                    className="p-4 sm:p-5 vx-sketch-card vx-sketch-card-hover flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer group"
+                  >
+                    <div className="flex items-start sm:items-center space-x-3.5 min-w-0">
+                      <PlatformIcon platform={meeting.platform} className="w-10 h-10" />
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <StatusBadge status={meeting.status} />
+                          {turns > 0 && (
+                            <span className="px-2 py-0.5 rounded-full bg-[#7C93A6] text-[#FAF7F2] border border-[#232220] text-[10px] font-mono font-bold">
+                              {turns} turns
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="text-sm sm:text-base font-extrabold text-[#232220] group-hover:text-[#3B7A9E] truncate transition">
+                          {meeting.title}
+                        </h3>
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534E]">
+                          <span className="inline-flex items-center space-x-1">
+                            <Calendar className="w-3 h-3" />
+                            <span>{dateStr}</span>
+                          </span>
+                          <span>·</span>
+                          <span>{timeStr}</span>
+                          <span>·</span>
+                          <span className="inline-flex items-center space-x-1">
+                            <Users className="w-3 h-3" />
+                            <span>
+                              {speakers} {speakers === 1 ? 'speaker' : 'speakers'}
+                            </span>
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Right badges & action icons */}
-                  <div className="flex flex-wrap items-center gap-2 shrink-0 self-stretch sm:self-center justify-between sm:justify-end pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <StatusBadge status={meeting.status} />
-
-                      <span className="hidden xs:inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-violet-50 text-violet-700 border border-violet-200/80 text-[11px] font-semibold">
-                        <Sparkles className="w-3 h-3 text-violet-600" />
-                        <span>AI Summary</span>
-                      </span>
-                    </div>
-
-                    <div className="flex items-center space-x-1.5">
+                    {/* Action Icons */}
+                    <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
                       <button
                         type="button"
                         onClick={(e) => handleQuickShareLink(e, meeting)}
                         title="Copy Public Share Link"
-                        className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center space-x-1 border transition ${
+                        className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center space-x-1 border-[1.5px] border-[#232220] transition cursor-pointer ${
                           copiedId === meeting.id
-                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                            : 'bg-white hover:bg-violet-50 text-slate-600 hover:text-violet-700 border-slate-200'
+                            ? 'bg-[#88C9B9] text-[#232220]'
+                            : 'bg-[#FAF7F2] hover:bg-[#E5DEC9] text-[#232220]'
                         }`}
                       >
                         {copiedId === meeting.id ? (
                           <>
-                            <Check className="w-3 h-3 text-emerald-600" />
+                            <Check className="w-3 h-3" />
                             <span>Copied!</span>
                           </>
                         ) : (
                           <>
-                            <Link2 className="w-3 h-3 text-violet-600" />
-                            <span>{sharingId === meeting.id ? 'Sharing...' : 'Share'}</span>
+                            <Link2 className="w-3 h-3" />
+                            <span>{sharingId === meeting.id ? '...' : 'Share'}</span>
                           </>
                         )}
                       </button>
@@ -475,7 +444,7 @@ export const Overview: React.FC<OverviewProps> = ({
                           onSelectMeeting(meeting);
                         }}
                         title="Open Full Analysis"
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-violet-700 hover:bg-violet-100/70 transition"
+                        className="p-2 rounded-lg border-[1.5px] border-[#232220] bg-[#FAF7F2] hover:bg-[#E5DEC9] text-[#232220] transition cursor-pointer"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                       </button>
@@ -489,7 +458,7 @@ export const Overview: React.FC<OverviewProps> = ({
                               setOpenMenuId(openMenuId === meeting.id ? null : meeting.id);
                             }}
                             title="More actions"
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+                            className="p-2 rounded-lg border-[1.5px] border-[#232220] bg-[#FAF7F2] hover:bg-[#E5DEC9] text-[#232220] transition cursor-pointer"
                           >
                             <MoreVertical className="w-3.5 h-3.5" />
                           </button>
@@ -497,7 +466,7 @@ export const Overview: React.FC<OverviewProps> = ({
                           {openMenuId === meeting.id && (
                             <div
                               onClick={(e) => e.stopPropagation()}
-                              className="absolute right-0 mt-1 w-40 rounded-xl bg-white border border-slate-200 shadow-lg py-1 z-30"
+                              className="absolute right-0 mt-1.5 w-44 vx-sketch-card py-1.5 z-30"
                             >
                               <button
                                 type="button"
@@ -505,22 +474,20 @@ export const Overview: React.FC<OverviewProps> = ({
                                   setOpenMenuId(null);
                                   onSelectMeeting(meeting);
                                 }}
-                                className="w-full text-left px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-violet-50 flex items-center space-x-2"
+                                className="w-full text-left px-3 py-2 text-xs font-bold text-[#232220] hover:bg-[#E5DEC9] flex items-center space-x-2 cursor-pointer"
                               >
-                                <ArrowUpRight className="w-3.5 h-3.5 text-violet-600" />
+                                <ArrowUpRight className="w-3.5 h-3.5 text-[#3B7A9E]" />
                                 <span>Open Analysis</span>
                               </button>
                               <button
                                 type="button"
                                 onClick={() => {
                                   setOpenMenuId(null);
-                                  if (
-                                    window.confirm(`Delete meeting session "${meeting.title}"?`)
-                                  ) {
+                                  if (window.confirm(`Delete meeting session "${meeting.title}"?`)) {
                                     onDeleteMeeting(meeting.id);
                                   }
                                 }}
-                                className="w-full text-left px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 flex items-center space-x-2"
+                                className="w-full text-left px-3 py-2 text-xs font-bold text-[#E2725B] hover:bg-[#E2725B]/15 flex items-center space-x-2 cursor-pointer"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                                 <span>Delete Session</span>
@@ -531,25 +498,44 @@ export const Overview: React.FC<OverviewProps> = ({
                       )}
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
+
+            {/* Right Coastal Companion Guide Card (matches approved Screen 4) */}
+            <div className="p-6 vx-sketch-card text-center space-y-3">
+              <EmptyBeachChairIllustration className="w-40 h-32" />
+              <h3 className="text-base font-hand font-bold text-[#232220]">
+                Start a new session anytime via Chrome Extension
+              </h3>
+              <p className="text-xs text-[#57534E] leading-relaxed">
+                Pin Vinxa Live in your Chrome toolbar to capture live captions, bilingual translations, and Jira decisions in one click.
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowModal(true)}
+                className="w-full vx-torn-btn vx-torn-ocean-grad text-sm"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Create Manual Session</span>
+              </button>
+            </div>
           </div>
         )}
       </div>
 
-      {/* Create Session Modal with Given Platform Icons */}
+      {/* Hand-Inked Create Session Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 w-full max-w-md space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="font-extrabold text-slate-900 text-base">
+        <div className="fixed inset-0 bg-[#232220]/45 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="vx-sketch-card p-6 w-full max-w-md space-y-4">
+            <div className="flex items-center justify-between border-b border-dashed border-[#232220]/25 pb-3">
+              <h3 className="font-display font-black text-[#232220] text-lg">
                 Create New Meeting Session
               </h3>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="text-slate-400 hover:text-slate-700 text-xs p-1"
+                className="text-[#57534E] hover:text-[#232220] text-sm font-bold px-2 py-0.5 rounded border border-[#232220] cursor-pointer"
               >
                 ✕
               </button>
@@ -557,7 +543,9 @@ export const Overview: React.FC<OverviewProps> = ({
 
             <form onSubmit={handleCreate} className="space-y-4">
               <div>
-                <label className="text-xs font-bold text-slate-700 block mb-1.5">Platform</label>
+                <label className="text-sm font-hand font-bold text-[#232220] block mb-1.5">
+                  Platform
+                </label>
                 <div className="grid grid-cols-1 xs:grid-cols-3 gap-2">
                   {[
                     { id: 'GOOGLE_MEET', label: 'Google Meet', icon: meetIconUrl },
@@ -568,10 +556,10 @@ export const Overview: React.FC<OverviewProps> = ({
                       key={p.id}
                       type="button"
                       onClick={() => setNewPlatform(p.id)}
-                      className={`p-2.5 rounded-xl border text-xs font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer ${
+                      className={`p-2.5 rounded-xl border-[1.5px] border-[#232220] text-xs font-bold flex items-center justify-center space-x-1.5 transition cursor-pointer ${
                         newPlatform === p.id
-                          ? 'bg-violet-50 border-violet-500 text-violet-700'
-                          : 'bg-[#f7f6fc] border-slate-200 text-slate-600 hover:bg-slate-100'
+                          ? 'bg-[#88C9B9] text-[#232220] shadow-[1.5px_2px_0px_rgba(35,34,32,0.18)]'
+                          : 'bg-[#E5DEC9]/65 text-[#57534E] hover:bg-[#E5DEC9]'
                       }`}
                     >
                       <img src={p.icon} alt={p.label} className="w-4 h-4 object-contain" />
@@ -582,10 +570,10 @@ export const Overview: React.FC<OverviewProps> = ({
               </div>
 
               <div>
-                <label className="text-xs font-bold text-slate-700 block mb-1">
+                <label className="text-sm font-hand font-bold text-[#232220] block mb-1">
                   Meeting Title{' '}
-                  <span className="text-slate-400 font-normal">
-                    (Leave blank for auto meeting code)
+                  <span className="text-[#57534E] font-normal text-xs">
+                    (Leave blank for auto code)
                   </span>
                 </label>
                 <input
@@ -593,12 +581,12 @@ export const Overview: React.FC<OverviewProps> = ({
                   placeholder="e.g. Q4 Product Strategy Sync"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full bg-[#f7f6fc] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-violet-500"
+                  className="w-full vx-sketch-input px-3.5 py-2.5 text-xs font-semibold"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-slate-700 block mb-1">
+                <label className="text-sm font-hand font-bold text-[#232220] block mb-1">
                   Meeting URL or Code (Optional)
                 </label>
                 <input
@@ -606,22 +594,22 @@ export const Overview: React.FC<OverviewProps> = ({
                   placeholder="https://meet.google.com/abc-defg-hij"
                   value={newUrl}
                   onChange={(e) => setNewUrl(e.target.value)}
-                  className="w-full bg-[#f7f6fc] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-violet-500"
+                  className="w-full vx-sketch-input px-3.5 py-2.5 text-xs font-semibold"
                 />
               </div>
 
-              <div className="flex items-center justify-end space-x-2 pt-3 border-t border-slate-100">
+              <div className="flex items-center justify-end space-x-2.5 pt-3 border-t border-dashed border-[#232220]/20">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 text-xs font-semibold"
+                  className="vx-ink-btn"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creating}
-                  className="px-5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold text-xs shadow-md shadow-violet-500/20 transition cursor-pointer"
+                  className="vx-torn-btn vx-torn-coral py-2 px-5"
                 >
                   {creating ? 'Creating...' : 'Create Session'}
                 </button>

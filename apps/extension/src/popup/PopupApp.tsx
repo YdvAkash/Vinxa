@@ -526,15 +526,52 @@ export const PopupApp: React.FC = () => {
   const extractedCode = extractMeetingCodePreview(tabTitle, tabUrl);
   const userInitials = userEmail ? userEmail.substring(0, 2).toUpperCase() : 'VX';
 
+  const renderHexEmblem = (size = 34) => (
+    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <polygon
+        points="20,2 36,11 36,29 20,38 4,29 4,11"
+        fill="#FAF7F2"
+        stroke="#232220"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <polygon points="20,2 36,11 20,20 4,11" fill="#88C9B9" stroke="#232220" strokeWidth="1.5" strokeLinejoin="round" />
+      <polygon points="4,11 20,20 20,38 4,29" fill="#7C93A6" stroke="#232220" strokeWidth="1.5" strokeLinejoin="round" />
+      <polygon points="36,11 36,29 20,38 20,20" fill="#E2725B" stroke="#232220" strokeWidth="1.5" strokeLinejoin="round" />
+      <path
+        d="M12.5 13.5L20 28.5L27.5 13.5"
+        stroke="#FAF7F2"
+        strokeWidth="4.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12.5 13.5L20 28.5L27.5 13.5"
+        stroke="#232220"
+        strokeWidth="2.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+
+  const renderLifebuoyMini = () => (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5" fill="#FAF7F2" stroke="#232220" strokeWidth="1.8" />
+      <path d="M5.5 5.5L9 9M18.5 5.5L15 9M5.5 18.5L9 15M18.5 18.5L15 15" stroke="#E2725B" strokeWidth="3.2" strokeLinecap="round" />
+      <circle cx="12" cy="12" r="4.2" fill="#88C9B9" stroke="#232220" strokeWidth="1.6" />
+    </svg>
+  );
+
   // ============================================================================
   // 1. LOADING SKELETON STATE (PREVENTS UNAUTHENTICATED UI FLASH)
   // ============================================================================
   if (authChecking) {
     return (
       <div className="vx-shell" style={{ minHeight: '220px', justifyContent: 'center', alignItems: 'center' }}>
-        <div className="vx-logo">V</div>
-        <div style={{ fontSize: '12px', color: '#64748b', fontWeight: 700 }}>
-          Verifying Vinxa Live Session...
+        <div className="vx-logo">{renderHexEmblem(38)}</div>
+        <div style={{ fontSize: '12.5px', color: '#57534E', fontWeight: 700, fontFamily: 'var(--font-hand)', letterSpacing: '0.03em' }}>
+          Verifying Vinxa Field Notebook...
         </div>
       </div>
     );
@@ -548,14 +585,14 @@ export const PopupApp: React.FC = () => {
       <div className="vx-shell">
         <div className="vx-header">
           <div className="vx-brand">
-            <div className="vx-logo">V</div>
+            <div className="vx-logo">{renderHexEmblem(34)}</div>
             <div className="vx-title-group">
-              <span className="vx-title">Vinxa</span>
-              <span className="vx-subtitle">Live Intelligence</span>
+              <span className="vx-title">VINXA</span>
+              <span className="vx-subtitle">Live Notes</span>
             </div>
           </div>
           <span className="vx-pill vx-pill-warn">
-            <span className="vx-dot" />
+            <span className="vx-dot" style={{ color: '#E2725B' }} />
             <span>Locked</span>
           </span>
         </div>
@@ -563,38 +600,47 @@ export const PopupApp: React.FC = () => {
         <div className="vx-card" style={{ textAlign: 'center', padding: '16px 14px', gap: '10px' }}>
           <div
             style={{
-              width: '40px',
-              height: '40px',
-              borderRadius: '12px',
-              background: '#ede9fe',
-              border: '1px solid #ddd6fe',
+              width: '44px',
+              height: '44px',
+              borderRadius: '13px',
+              background: '#E5DEC9',
+              border: '1.5px solid #232220',
+              boxShadow: '2px 2px 0px #232220',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto',
-              fontSize: '18px'
+              fontSize: '19px'
             }}
           >
             🔒
           </div>
-          <div style={{ fontWeight: 800, fontSize: '14px', color: '#1e1b4b' }}>
+          <div
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontWeight: 800,
+              fontSize: '15px',
+              color: '#232220'
+            }}
+          >
             Sign In to Enable Live Captions
           </div>
-          <div style={{ fontSize: '11.5px', color: '#64748b', lineHeight: 1.5 }}>
-            Connect your Vinxa Live workspace to stream real-time multi-language captions on meet, Teams, and Zoom.
+          <div style={{ fontSize: '11.5px', color: '#57534E', fontWeight: 600, lineHeight: 1.5 }}>
+            Connect your Vinxa Live workspace to stream real-time multi-language captions on Meet, Teams, and Zoom.
           </div>
         </div>
 
         {errorMsg && (
           <div
             style={{
-              color: '#dc2626',
-              fontSize: '11px',
-              backgroundColor: '#fef2f2',
-              border: '1px solid #fecaca',
+              color: '#FAF7F2',
+              fontSize: '11.5px',
+              backgroundColor: '#E2725B',
+              border: '1.5px solid #232220',
+              boxShadow: '2px 2px 0px #232220',
               padding: '9px 11px',
-              borderRadius: '10px',
-              fontWeight: 600
+              borderRadius: '11px',
+              fontWeight: 700
             }}
           >
             {errorMsg}
@@ -607,16 +653,16 @@ export const PopupApp: React.FC = () => {
         </button>
 
         {/* Workspace Connection Switcher */}
-        <div className="vx-card" style={{ padding: '8px 10px', gap: '6px' }}>
-          <div className="vx-row-between" style={{ fontSize: '10.5px' }}>
-            <span style={{ color: '#64748b', fontWeight: 700 }}>
-              Workspace: <strong style={{ color: '#1e1b4b' }}>Vinxa Cloud</strong>
+        <div className="vx-card" style={{ padding: '8px 11px', gap: '6px' }}>
+          <div className="vx-row-between" style={{ fontSize: '11px' }}>
+            <span style={{ color: '#57534E', fontWeight: 700 }}>
+              Workspace: <strong style={{ color: '#232220' }}>Vinxa Cloud</strong>
             </span>
             <button
               type="button"
               onClick={() => setShowServerEditor(!showServerEditor)}
               className="vx-btn-ghost"
-              style={{ color: '#7c3aed', padding: '1px 5px', fontSize: '10px' }}
+              style={{ color: '#3B7A9E', padding: '1px 6px', fontSize: '11.5px' }}
             >
               {showServerEditor ? 'Close' : 'Connection Settings'}
             </button>
@@ -629,13 +675,13 @@ export const PopupApp: React.FC = () => {
                 value={serverInput}
                 onChange={(e) => setServerInput(e.target.value)}
                 className="vx-input"
-                style={{ padding: '5px 8px', fontSize: '10.5px' }}
+                style={{ padding: '5px 8px', fontSize: '11px' }}
               />
               <button
                 type="button"
                 onClick={() => handleSaveServerOrigin()}
                 className="vx-btn vx-btn-primary"
-                style={{ width: 'auto', padding: '5px 10px', fontSize: '10.5px' }}
+                style={{ width: 'auto', padding: '5px 11px', fontSize: '12px' }}
               >
                 Save
               </button>
@@ -650,7 +696,7 @@ export const PopupApp: React.FC = () => {
             setErrorMsg(null);
           }}
           className="vx-btn vx-btn-secondary"
-          style={{ padding: '8px 12px', fontSize: '11.5px' }}
+          style={{ padding: '8px 12px', fontSize: '13px' }}
         >
           {showInlineAuth ? 'Hide Direct Login Form' : 'Or Sign In Directly in Extension'}
         </button>
@@ -665,7 +711,7 @@ export const PopupApp: React.FC = () => {
                   setErrorMsg(null);
                 }}
                 className={`vx-btn ${authMode === 'login' ? 'vx-btn-primary' : 'vx-btn-secondary'}`}
-                style={{ padding: '6px', fontSize: '11px' }}
+                style={{ padding: '6px', fontSize: '12.5px' }}
               >
                 Sign In
               </button>
@@ -676,7 +722,7 @@ export const PopupApp: React.FC = () => {
                   setErrorMsg(null);
                 }}
                 className={`vx-btn ${authMode === 'signup' ? 'vx-btn-primary' : 'vx-btn-secondary'}`}
-                style={{ padding: '6px', fontSize: '11px' }}
+                style={{ padding: '6px', fontSize: '12.5px' }}
               >
                 Create Account
               </button>
@@ -726,22 +772,22 @@ export const PopupApp: React.FC = () => {
       {/* Header */}
       <div className="vx-header">
         <div className="vx-brand">
-          <div className="vx-logo">V</div>
+          <div className="vx-logo">{renderHexEmblem(34)}</div>
           <div className="vx-title-group">
-            <span className="vx-title">Vinxa</span>
-            <span className="vx-subtitle">Live Intelligence</span>
+            <span className="vx-title">VINXA</span>
+            <span className="vx-subtitle">Live Notes</span>
           </div>
         </div>
 
         {isRecording ? (
           <span className={`vx-pill ${isPaused ? 'vx-pill-warn' : 'vx-pill-live'}`}>
             <span className={`vx-dot ${isPaused ? '' : 'vx-dot-pulse'}`} />
-            <span>{isPaused ? 'PAUSED' : 'LIVE'}</span>
+            <span>{isPaused ? 'PAUSED' : 'LIVE REC'}</span>
           </span>
         ) : (
           <span className="vx-pill vx-pill-auth">
             <span className="vx-dot" />
-            <span>Extension Synced</span>
+            <span>Synced</span>
           </span>
         )}
       </div>
@@ -754,7 +800,7 @@ export const PopupApp: React.FC = () => {
             {userEmail}
           </span>
         </div>
-        <button type="button" onClick={handleSignOut} className="vx-btn-ghost" style={{ color: '#dc2626' }}>
+        <button type="button" onClick={handleSignOut} className="vx-btn-ghost" style={{ color: '#E2725B' }}>
           Sign Out
         </button>
       </div>
@@ -765,20 +811,26 @@ export const PopupApp: React.FC = () => {
           <span className="vx-label">Meeting Source</span>
           <span
             style={{
-              fontSize: '10.5px',
-              fontWeight: 800,
-              color: platform !== 'UNKNOWN' ? '#059669' : '#64748b'
+              fontFamily: 'var(--font-hand)',
+              fontSize: '11.5px',
+              fontWeight: 700,
+              padding: '1px 8px',
+              borderRadius: '999px',
+              border: '1px solid #232220',
+              background: platform !== 'UNKNOWN' ? '#88C9B9' : '#E5DEC9',
+              color: '#232220'
             }}
           >
-            {platform !== 'UNKNOWN' ? platform.replace('_', ' ') : 'NO ACTIVE CALL TAB'}
+            {platform !== 'UNKNOWN' ? platform.replace('_', ' ') : 'NO CALL TAB'}
           </span>
         </div>
 
         <div
           style={{
-            fontSize: '12.5px',
-            fontWeight: 700,
-            color: '#1e1b4b',
+            fontFamily: 'var(--font-display)',
+            fontSize: '13.5px',
+            fontWeight: 800,
+            color: '#232220',
             whiteSpace: 'nowrap',
             overflow: 'hidden',
             textOverflow: 'ellipsis'
@@ -787,21 +839,21 @@ export const PopupApp: React.FC = () => {
           {tabTitle || 'Browser Tab'}
         </div>
 
-        <div className="vx-row-between" style={{ fontSize: '10.5px', color: '#64748b' }}>
+        <div className="vx-row-between" style={{ fontSize: '10.5px', color: '#57534E', fontWeight: 600 }}>
           <span>
             {extractedCode
-              ? `Default Code: ${extractedCode}`
-              : 'Auto-named from meeting discussion'}
+              ? `Room Code: ${extractedCode}`
+              : 'Auto-titled from live notes'}
           </span>
           {platform !== 'UNKNOWN' && (
             <button
               type="button"
               onClick={handleCenterOnScreenHud}
               className="vx-btn-ghost"
-              style={{ color: '#7c3aed', padding: '2px 6px', fontSize: '10px' }}
+              style={{ color: '#3B7A9E', padding: '2px 6px', fontSize: '11.5px' }}
               title="Show and center the On-Screen Captions on the meeting page"
             >
-              Center Captions
+              Center HUD
             </button>
           )}
         </div>
@@ -809,10 +861,10 @@ export const PopupApp: React.FC = () => {
 
       {/* Multi-Language & Live Translation Configuration Card */}
       <div className="vx-card">
-        <span className="vx-label">Multi-Language Speech & Translation</span>
+        <span className="vx-label">Multi-Language Speech &amp; Translation</span>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <span style={{ fontSize: '10.5px', color: '#475569', fontWeight: 600 }}>
+          <span style={{ fontSize: '10.5px', color: '#57534E', fontWeight: 700 }}>
             Spoken Audio Language:
           </span>
           <select
@@ -839,7 +891,7 @@ export const PopupApp: React.FC = () => {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginTop: '2px' }}>
-          <span style={{ fontSize: '10.5px', color: '#475569', fontWeight: 600 }}>
+          <span style={{ fontSize: '10.5px', color: '#57534E', fontWeight: 700 }}>
             Live On-Screen Bilingual Translation:
           </span>
           <select
@@ -869,18 +921,18 @@ export const PopupApp: React.FC = () => {
         <div
           className="vx-card"
           style={{
-            background: 'rgba(245, 158, 11, 0.1)',
-            borderColor: 'rgba(245, 158, 11, 0.35)'
+            background: '#E5DEC9',
+            borderColor: '#232220'
           }}
         >
-          <div style={{ fontSize: '11px', color: '#fde68a', lineHeight: 1.4 }}>
+          <div style={{ fontSize: '11px', color: '#232220', fontWeight: 700, lineHeight: 1.42 }}>
             🎙️ Grant microphone access so your own voice is transcribed alongside remote attendees.
           </div>
           <button
             type="button"
             onClick={openPermissionTab}
-            className="vx-btn vx-btn-warn"
-            style={{ padding: '7px 10px', fontSize: '11px' }}
+            className="vx-btn vx-btn-primary"
+            style={{ padding: '7px 10px', fontSize: '13px' }}
           >
             Grant Microphone Access →
           </button>
@@ -894,24 +946,29 @@ export const PopupApp: React.FC = () => {
             <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
               <span
                 className={`vx-dot ${isPaused ? '' : 'vx-dot-pulse'}`}
-                style={{ color: isPaused ? '#fbbf24' : '#ef4444' }}
+                style={{ color: isPaused ? '#7C93A6' : '#E2725B' }}
               />
               <span
                 style={{
-                  fontSize: '12px',
+                  fontFamily: 'var(--font-display)',
+                  fontSize: '12.5px',
                   fontWeight: 800,
-                  color: isPaused ? '#b45309' : '#dc2626'
+                  color: isPaused ? '#57534E' : '#232220'
                 }}
               >
-                {isPaused ? 'Transcription Paused' : 'Streaming On-Screen Captions'}
+                {isPaused ? 'Transcription Paused' : 'Streaming Live Captions'}
               </span>
             </div>
             <span
               style={{
-                fontSize: '13.5px',
+                fontSize: '12.5px',
                 fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
                 fontWeight: 800,
-                color: '#1e1b4b'
+                padding: '2px 8px',
+                borderRadius: '999px',
+                background: '#E5DEC9',
+                border: '1px solid #232220',
+                color: '#232220'
               }}
             >
               {formatTimer(elapsedSec)}
@@ -919,7 +976,7 @@ export const PopupApp: React.FC = () => {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '10px', color: '#64748b', fontWeight: 600 }}>Voice Level:</span>
+            <span style={{ fontSize: '10.5px', color: '#57534E', fontWeight: 700 }}>Voice:</span>
             <div className="vx-meter-track">
               <div
                 className="vx-meter-fill"
@@ -928,18 +985,23 @@ export const PopupApp: React.FC = () => {
                 }}
               />
             </div>
-            <span style={{ fontSize: '10px', color: '#64748b', fontFamily: 'monospace', fontWeight: 700 }}>
+            <span style={{ fontSize: '10.5px', color: '#232220', fontFamily: 'monospace', fontWeight: 800 }}>
               {segmentCount} turns
             </span>
           </div>
 
+          <div className="vx-consent-strip">
+            {renderLifebuoyMini()}
+            <span>Participant consent logged in meeting audit trail</span>
+          </div>
+
           {/* Quick Actions During Active Recording */}
-          <div className="vx-grid-2" style={{ marginTop: '4px' }}>
+          <div className="vx-grid-2" style={{ marginTop: '2px' }}>
             <button
               type="button"
               onClick={handleTogglePause}
               className="vx-btn vx-btn-warn"
-              style={{ padding: '8px', fontSize: '11.5px' }}
+              style={{ padding: '7px 10px', fontSize: '13px' }}
             >
               {isPaused ? '▶ Resume' : '⏸ Pause'}
             </button>
@@ -947,7 +1009,7 @@ export const PopupApp: React.FC = () => {
               type="button"
               onClick={handleCopyTranscriptFromStorage}
               className="vx-btn vx-btn-secondary"
-              style={{ padding: '8px', fontSize: '11.5px' }}
+              style={{ padding: '7px 10px', fontSize: '13px' }}
             >
               Copy Captions
             </button>
@@ -959,13 +1021,15 @@ export const PopupApp: React.FC = () => {
       {statusFeedback && (
         <div
           style={{
-            background: 'rgba(16, 185, 129, 0.14)',
-            border: '1px solid rgba(16, 185, 129, 0.35)',
-            color: '#6ee7b7',
+            background: '#88C9B9',
+            border: '1.5px solid #232220',
+            boxShadow: '2px 2px 0px #232220',
+            color: '#232220',
             padding: '7px 10px',
-            borderRadius: '8px',
-            fontSize: '11px',
-            fontWeight: 600,
+            borderRadius: '10px',
+            fontFamily: 'var(--font-hand)',
+            fontSize: '13px',
+            fontWeight: 700,
             textAlign: 'center'
           }}
         >
@@ -978,20 +1042,22 @@ export const PopupApp: React.FC = () => {
         <div
           className="vx-card"
           style={{
-            background: 'rgba(239, 68, 68, 0.12)',
-            borderColor: 'rgba(239, 68, 68, 0.4)',
-            color: '#fca5a5',
-            fontSize: '11px'
+            background: '#FAF7F2',
+            borderColor: '#E2725B',
+            borderWidth: '2px',
+            color: '#232220',
+            fontSize: '11.5px',
+            fontWeight: 700
           }}
         >
-          <div>{errorMsg}</div>
+          <div style={{ color: '#b91c1c' }}>{errorMsg}</div>
           {(errorMsg.includes('TAB_STREAM_LOCKED') || errorMsg.includes('active stream')) && (
             <div className="vx-grid-2" style={{ marginTop: '4px' }}>
               <button
                 type="button"
                 onClick={handleReloadMeetingTab}
                 className="vx-btn vx-btn-danger"
-                style={{ padding: '7px', fontSize: '11px' }}
+                style={{ padding: '7px', fontSize: '12.5px' }}
               >
                 🔄 Reload Tab
               </button>
@@ -999,7 +1065,7 @@ export const PopupApp: React.FC = () => {
                 type="button"
                 onClick={handleResetCapture}
                 className="vx-btn vx-btn-secondary"
-                style={{ padding: '7px', fontSize: '11px' }}
+                style={{ padding: '7px', fontSize: '12.5px' }}
               >
                 Reset Engine
               </button>
@@ -1012,7 +1078,7 @@ export const PopupApp: React.FC = () => {
       {platform === 'UNKNOWN' && !isRecording ? (
         <div className="vx-card">
           <span className="vx-label">Quick Launch Supported Platform</span>
-          <p style={{ fontSize: '11px', color: '#94a3b8', lineHeight: 1.4 }}>
+          <p style={{ fontSize: '11px', color: '#57534E', fontWeight: 600, lineHeight: 1.42 }}>
             Open a supported meeting tab to start capturing live on-screen captions:
           </p>
           <div className="vx-grid-3" style={{ marginTop: '2px' }}>
@@ -1020,7 +1086,7 @@ export const PopupApp: React.FC = () => {
               type="button"
               onClick={() => chrome.tabs.create({ url: 'https://meet.google.com/new' })}
               className="vx-btn vx-btn-secondary"
-              style={{ padding: '7px 4px', fontSize: '10.5px' }}
+              style={{ padding: '7px 4px', fontSize: '12px' }}
             >
               Google Meet
             </button>
@@ -1028,7 +1094,7 @@ export const PopupApp: React.FC = () => {
               type="button"
               onClick={() => chrome.tabs.create({ url: 'https://teams.microsoft.com' })}
               className="vx-btn vx-btn-secondary"
-              style={{ padding: '7px 4px', fontSize: '10.5px' }}
+              style={{ padding: '7px 4px', fontSize: '12px' }}
             >
               MS Teams
             </button>
@@ -1036,7 +1102,7 @@ export const PopupApp: React.FC = () => {
               type="button"
               onClick={() => chrome.tabs.create({ url: 'https://zoom.us/join' })}
               className="vx-btn vx-btn-secondary"
-              style={{ padding: '7px 4px', fontSize: '10.5px' }}
+              style={{ padding: '7px 4px', fontSize: '12px' }}
             >
               Zoom Web
             </button>
@@ -1065,16 +1131,17 @@ export const PopupApp: React.FC = () => {
               disabled={!consentGiven || loading}
               className="vx-btn vx-btn-primary"
             >
-              {loading ? 'Starting Live Captions...' : 'Start Live Meeting Capture'}
+              <span className="vx-mic-badge">🎙️</span>
+              <span>{loading ? 'Starting Live Captions...' : 'Start Live Meeting Capture'}</span>
             </button>
           ) : (
             <button
               type="button"
               onClick={handleStopCapture}
               disabled={loading}
-              className="vx-btn vx-btn-danger"
+              className="vx-btn vx-btn-danger vx-btn-danger-ripple"
             >
-              {loading ? 'Generating Summary...' : '⏹ Stop & Finalize Meeting'}
+              <span>{loading ? 'Sketching Summary...' : '⏹ Stop & Finalize Meeting'}</span>
             </button>
           )}
         </div>
@@ -1086,7 +1153,7 @@ export const PopupApp: React.FC = () => {
           type="button"
           onClick={() => openDashboard()}
           className="vx-btn-ghost"
-          style={{ color: '#7c3aed' }}
+          style={{ color: '#3B7A9E' }}
         >
           {isRecording ? 'Open Live Monitor →' : 'Open Web Workspace →'}
         </button>
@@ -1095,7 +1162,7 @@ export const PopupApp: React.FC = () => {
           onClick={() => setShowServerEditor(!showServerEditor)}
           title="Connection Settings"
           className="vx-btn-ghost"
-          style={{ fontSize: '10px' }}
+          style={{ fontSize: '11.5px' }}
         >
           ☁️ Connected
         </button>
@@ -1119,13 +1186,13 @@ export const PopupApp: React.FC = () => {
               value={serverInput}
               onChange={(e) => setServerInput(e.target.value)}
               className="vx-input"
-              style={{ padding: '5px 8px', fontSize: '10.5px' }}
+              style={{ padding: '5px 8px', fontSize: '11px' }}
             />
             <button
               type="button"
               onClick={() => handleSaveServerOrigin()}
               className="vx-btn vx-btn-primary"
-              style={{ width: 'auto', padding: '5px 10px', fontSize: '10.5px' }}
+              style={{ width: 'auto', padding: '5px 10px', fontSize: '12px' }}
             >
               Save
             </button>
